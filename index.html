@@ -23,15 +23,19 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header{background:#000;color:#fff;padding:0 0 18px;border-bottom:4px solid var(--acc)}
-.top{display:flex;align-items:center;gap:12px;padding:12px 0}
-.top img{width:56px;height:56px;border-radius:12px;object-fit:cover}
-.hero{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
-header h1{font-size:clamp(20px,4.4vw,32px);font-weight:900;line-height:1.1}
-header h1 span{display:block;font-size:.5em;font-weight:700;color:var(--mute);letter-spacing:.02em}
-header p{margin:14px 0 0;color:#d8d8d8;max-width:60ch}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.facts span{background:#1e1e1e;border:1px solid #333;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
-.facts b{color:var(--acc)}
+.top{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.top img{width:84px;height:84px;object-fit:contain;flex:none}
+.hero{display:block;width:100%;max-width:1000px;height:auto;margin:0 auto}
+header h1{font-size:clamp(26px,5vw,38px);font-weight:900;line-height:1.05;color:var(--acc)}
+header h1 span{display:block;font-size:.55em;font-weight:700;color:#cfcfcf;letter-spacing:.04em;margin-top:4px}
+.how{margin-top:20px}
+.how h2{font-size:clamp(20px,3.6vw,26px);font-weight:800;margin-bottom:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:#161616;border:1px solid #2e2e2e;border-radius:14px;padding:14px;font-size:17px;line-height:1.4;color:#eee}
+.steps li b{display:block;color:#fff;font-size:18px}
+.steps .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#000;font:900 19px/36px Montserrat,Inter,sans-serif;text-align:center}
+.envios{margin:14px 0 0;font-size:16px;color:#ddd;line-height:1.5}
+.envios b{color:var(--acc)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
 .search{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
@@ -59,12 +63,6 @@ main{padding:18px 0}
 .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:none}
 .cartbar.on{display:block}
 .cartbar button{width:100%;max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:54px;border:0;border-radius:14px;background:var(--acc);color:var(--on);font-weight:800;font-size:17px;padding:0 18px}
-.how{background:var(--card);border-top:1px solid var(--line);padding:28px 0 36px;margin-top:24px}
-.how h2{font-size:26px;margin-bottom:14px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:0;margin:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;padding-left:44px;position:relative;color:var(--mute)}
-.steps li b{display:block;color:var(--ink)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center;font-weight:800}
 .small{font-size:13px;color:var(--mute);margin-top:18px}
 dialog{border:0;padding:0;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;margin:auto auto 0;background:var(--card);color:var(--ink)}
 @media(min-width:700px){dialog{border-radius:18px;margin:auto}}
@@ -115,15 +113,17 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
 </head>
 <body>
 <header>
-  <div class="wrap top"><img src="logo.jpg" alt="Logo Germán"><h1>GERMÁN<span>HERRAMIENTAS</span></h1></div>
-  <img class="hero" src="portada.jpg" alt="Herramientas, maquinaria y electrónica">
-  <div class="wrap">
-    <p>Herramientas y ferretería en Córdoba, a precio de mayorista. Elegí, mandá el pedido y te lo llevo a tu casa.</p>
-    <div class="facts">
-      <span>📦 Pedí hoy, <b>te llega mañana</b></span>
-      <span>Envío gratis en Nueva Córdoba</span>
-      <span>Pagás al recibir: efectivo o transferencia</span>
-    </div>
+  <div class="wrap top"><img src="logo.jpg?v=3" alt="Logo Germán"><h1>GERMÁN<span>HERRAMIENTAS · CÓRDOBA</span></h1></div>
+  <img class="hero" src="portada.jpg?v=3" alt="Herramientas y maquinaria">
+  <div class="wrap how">
+    <h2>¿Cómo comprar?</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><span><b>Elegí tus productos</b>Tocá “Agregar” en lo que quieras llevar.</span></li>
+      <li><span class="n">2</span><span><b>Completá tus datos</b>Nombre, dirección para el envío (o retiro) y el día que lo querés.</span></li>
+      <li><span class="n">3</span><span><b>Mandá el pedido</b>Se abre WhatsApp con todo armado, solo tocás enviar.</span></li>
+      <li><span class="n">4</span><span><b>Te llega al día siguiente</b>Pagás al recibir, en efectivo o transferencia.</span></li>
+    </ol>
+    <p class="envios">🚚 Envío <b>gratis en Nueva Córdoba</b> · Otros barrios $5.000 · También podés retirar gratis en Nueva Córdoba.</p>
   </div>
 </header>
 <div class="bar">
@@ -133,18 +133,7 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
   </div>
 </div>
 <main class="wrap" id="list"><p class="empty">Cargando catálogo…</p></main>
-<section class="how">
-  <div class="wrap">
-    <h2>Cómo comprar</h2>
-    <ol class="steps">
-      <li><b>Elegí tus productos</b>Sumalos al pedido con el botón Agregar.</li>
-      <li><b>Completá tus datos</b>Nombre, dirección y qué día querés recibirlo.</li>
-      <li><b>Mandá el pedido por WhatsApp</b>Te llega armado y te confirmo por ahí.</li>
-      <li><b>Recibilo y pagá</b>En efectivo o por transferencia cuando te llega.</li>
-    </ol>
-    <p class="small" id="upd"></p>
-  </div>
-</section>
+<div class="wrap"><p class="small" id="upd"></p></div>
 
 <div class="cartbar" id="cartbar"><button id="opencart" type="button"><span id="cbn">Ver pedido</span><span id="cbt"></span></button></div>
 
