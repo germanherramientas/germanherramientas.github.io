@@ -162,12 +162,6 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
       </div>
       </div>
       <label id="diaL">¿Qué día lo querés recibir?<select id="fDia" name="dia"></select></label>
-      <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Horario que te queda mejor</div>
-        <div class="opts">
-          <label><input type="radio" name="franja" id="frT" value="Tarde" checked>Tarde</label>
-          <label><input type="radio" name="franja" id="frN" value="Noche">Noche</label>
-          <label><input type="radio" name="franja" id="frI" value="Me da igual">Me da igual</label>
-        </div></div>
       <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">¿Cómo pagás al recibir?</div>
         <div class="opts">
           <label><input type="radio" name="pago" id="pgE" value="Efectivo" checked>Efectivo</label>
@@ -281,7 +275,7 @@ function message() {
   L.push('', `Productos: ${money(s)}`, `Envío: ${m === 'retiro' ? 'retira en Nueva Córdoba' : envio() ? money(envio()) : 'gratis (Nueva Córdoba)'}`, `*Total: ${money(s + envio())}*`, '',
     `Nombre: ${val('fNom')}`);
   if (m !== 'retiro') { L.push(`Dirección: ${val('fDir')}`, `Barrio: ${m === 'nc' ? 'Nueva Córdoba' : val('fBar')}`); if (val('fRef')) L.push(`Entre calles: ${val('fRef')}`); }
-  L.push(`${m === 'retiro' ? 'Retiro' : 'Entrega'}: ${$('#fDia').value}, ${radio('franja').toLowerCase()}`, `Pago al recibir: ${radio('pago')}`);
+  L.push(`${m === 'retiro' ? 'Retiro' : 'Entrega'}: ${$('#fDia').value}`, `Pago al recibir: ${radio('pago')}`);
   if (val('fObs')) L.push(`Comentarios: ${val('fObs')}`);
   return L.join('\n');
 }
@@ -305,7 +299,7 @@ $('#send').addEventListener('click', e => {
     const body = JSON.stringify({id: orderId, nombre: val('fNom'), productos: it.map(({p, n}) => `${n} x ${p.nombre} (${p.id})`).join('; '),
       total: subtotal() + envio(), entrega: m === 'retiro' ? 'Retira en Nueva Córdoba' : m === 'nc' ? 'Envío Nueva Córdoba (gratis)' : 'Envío otro barrio ($5.000)',
       direccion: m === 'retiro' ? '' : val('fDir'), barrio: m === 'retiro' ? '' : m === 'nc' ? 'Nueva Córdoba' : val('fBar'), referencia: m === 'retiro' ? '' : val('fRef'),
-      dia: $('#fDia').value, franja: radio('franja'), pago: radio('pago'), obs: val('fObs')});
+      dia: $('#fDia').value, pago: radio('pago'), obs: val('fObs')});
     try { fetch(PEDIDOS_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body, keepalive: true}).catch(() => {}); } catch (err) {}
   }
   setTimeout(() => {
