@@ -213,7 +213,7 @@ const card = p => `<article class="card"><button class="pic" type="button" data-
   <div class="info"><h3>${esc(p.nombre)}</h3><div class="price">${money(p.precio)}</div><div data-ctrl="${esc(p.id)}">${ctrl(p)}</div></div></article>`;
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const CATIMG = {'Combos': 'cat/combos.jpg', 'Jardín': 'cat/jardin.jpg', 'Cosas chicas': 'cat/cosas-chicas.jpg'};
+const CATIMG = {'Combos': 'cat/combos.jpg', 'Jardín': 'cat/jardin.jpg', 'Cosas chicas': 'cat/cosas-chicas.jpg', 'Pinzas, martillos y manuales': 'cat/manuales.jpg'};
 const liveCats = () => data.categorias.filter(c => data.productos.some(p => p.stock && p.cat === c));
 function home() {
   $('#list').innerHTML = `<h2 class="hh">¿Qué estás buscando?</h2><div class="cats">${liveCats().map(c => {
