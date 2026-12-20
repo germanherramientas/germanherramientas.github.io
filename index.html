@@ -239,7 +239,7 @@ function home() {
   $('#list').innerHTML = `<h2 class="hh">¿Qué estás buscando?</h2>` +
     (S.length > 1 ? `<div class="bubbles">${S.map(([n], i) => `<button class="bub" type="button" data-sec="${i}" aria-pressed="${i === homeSec}">${i ? '🎧' : '🔧'} ${esc(n)}</button>`).join('')}</div>` : '') +
     show.map(([n, cs, i]) => `<section class="hsec" id="sec${i}"><div class="cats">${cs.map(tile).join('')}</div></section>`).join('') + ASK;
-  document.querySelectorAll('.bub').forEach(b => b.addEventListener('click', () => { homeSec = +b.dataset.sec; home(); }));
+  document.querySelectorAll('.bub').forEach(b => b.addEventListener('click', () => { homeSec = +b.dataset.sec; chips(); home(); }));
 }
 function render() {
   if (cat === 'Inicio' && !q) return home();
@@ -250,7 +250,10 @@ function render() {
   $('#list').insertAdjacentHTML('beforeend', ASK);
 }
 function chips() {
-  const cs = ['Inicio', ...liveCats()];
+  const secs = Object.values(data.secciones || {'': data.categorias});
+  if (cat !== 'Inicio') { const k = secs.findIndex(x => x.includes(cat)); if (k >= 0) homeSec = k; }
+  const mine = secs[homeSec] || data.categorias;
+  const cs = ['Inicio', ...liveCats().filter(c => mine.includes(c))];
   $('#chips').innerHTML = cs.map(c => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('');
 }
 const items = () => Object.entries(cart).filter(([id, n]) => byId[id] && byId[id].stock && n > 0).map(([id, n]) => ({p: byId[id], n}));
