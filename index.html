@@ -93,8 +93,8 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
 .detail p{color:var(--mute)}
 .hh{font-size:24px;margin:8px 0 14px}
 .bubbles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
-.bub{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;border-radius:18px;background:var(--acc);color:#000;font:800 clamp(16px,3.6vw,20px)/1.15 Montserrat,Inter,sans-serif;text-decoration:none;text-align:center;padding:10px}
-.bub+.bub{background:#1e1e1e;color:#fff;border:2px solid var(--acc)}
+.bub{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;border-radius:18px;background:#1e1e1e;color:#fff;border:2px solid var(--acc);font:800 clamp(16px,3.6vw,20px)/1.15 Montserrat,Inter,sans-serif;text-align:center;padding:10px;transition:background .15s,color .15s}
+.bub[aria-pressed=true]{background:var(--acc);color:#000}
 .hsec{margin-bottom:28px;scroll-margin-top:130px}
 .hh2{font-size:22px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
 .ask{margin:26px 0 8px;border:2px dashed var(--acc);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.5;color:#eee}
@@ -230,12 +230,16 @@ const tile = c => {
   const img = f ? f.id : (ps.find(p => p.fotos && p.fotos.length) || {fotos: []}).fotos[0];
   return `<button class="cat" type="button" data-cat="${esc(c)}">${CATIMG[c] ? `<img src="${CATIMG[c]}" alt="" loading="lazy">` : img ? `<img src="img/${esc(img)}.jpg" alt="" loading="lazy">` : '<span></span>'}<b>${esc(c)}</b><small>${ps.length} producto${ps.length === 1 ? '' : 's'}</small></button>`;
 };
+let homeSec = 0;
 function home() {
   const secs = data.secciones || {'': data.categorias}, live = liveCats();
   const S = Object.entries(secs).map(([n, cs]) => [n, cs.filter(c => live.includes(c))]).filter(([, cs]) => cs.length);
+  if (homeSec >= S.length) homeSec = 0;
+  const show = S.length > 1 ? [[...S[homeSec], homeSec]] : S.map((x, i) => [...x, i]);
   $('#list').innerHTML = `<h2 class="hh">¿Qué estás buscando?</h2>` +
-    (S.length > 1 ? `<div class="bubbles">${S.map(([n], i) => `<a class="bub" href="#" data-jump="sec${i}">${i ? '🎧' : '🔧'} ${esc(n)}</a>`).join('')}</div>` : '') +
-    S.map(([n, cs], i) => `<section class="hsec" id="sec${i}">${n ? `<h2 class="hh2">${i ? '🎧' : '🔧'} ${esc(n)}</h2>` : ''}<div class="cats">${cs.map(tile).join('')}</div></section>`).join('') + ASK;
+    (S.length > 1 ? `<div class="bubbles">${S.map(([n], i) => `<button class="bub" type="button" data-sec="${i}" aria-pressed="${i === homeSec}">${i ? '🎧' : '🔧'} ${esc(n)}</button>`).join('')}</div>` : '') +
+    show.map(([n, cs, i]) => `<section class="hsec" id="sec${i}"><div class="cats">${cs.map(tile).join('')}</div></section>`).join('') + ASK;
+  document.querySelectorAll('.bub').forEach(b => b.addEventListener('click', () => { homeSec = +b.dataset.sec; home(); }));
 }
 function render() {
   if (cat === 'Inicio' && !q) return home();
@@ -361,7 +365,7 @@ fetch('productos.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<script>document.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); document.getElementById(j.dataset.jump).scrollIntoView({behavior: 'smooth'}); } });
+<script>document.addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (b) { homeSec = +b.dataset.sec; home(); } });
 </script>
 </body>
 </html>
