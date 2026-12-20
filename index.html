@@ -5,30 +5,39 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Germán | Herramientas y Electrónica</title>
 <meta name="claude:search" content="Tienda online de herramientas en Córdoba: catálogo por categorías con precios, carrito y formulario de pedido. El cliente elige productos, pone su dirección y el día en que quiere recibirlos, y envía el pedido armado por WhatsApp. Se paga al recibir. Parecida a una tienda de ferretería con envío a domicilio.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Germán | Herramientas y Electrónica">
+<meta property="og:description" content="Herramientas a precio de mayorista en Córdoba. Pedí hoy, te llega mañana.">
+<meta property="og:image" content="https://maurinog705-crypto.github.io/tienda/og.jpg">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0d1320);--card:light-dark(#fff,#162033);--ink:light-dark(#111827,#eef2f8);--mute:light-dark(#5b6575,#9aa6ba);--line:light-dark(#e2e7ef,#26324a);--blue:#1747a6;--blue2:light-dark(#e8eefb,#1b2a48);--acc:#ff7a1a;--ok:#1f9d55}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0b0b0b;--card:#161616;--ink:#f4f4f4;--mute:#a9aaa9;--line:#2b2b2b;--blue:#fec207;--blue2:#262316;--acc:#fec207;--ok:#1f9d55;--on:#0b0b0b}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.08}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;line-height:1.08}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:var(--blue);color:#fff;padding:28px 0 22px}
-header h1{font-size:clamp(30px,6vw,48px);font-weight:800}
-header p{margin:8px 0 0;color:#d6e0f5;max-width:60ch}
+header{background:#000;color:#fff;padding:0 0 18px;border-bottom:4px solid var(--acc)}
+.top{display:flex;align-items:center;gap:12px;padding:12px 0}
+.top img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.hero{display:block;width:100%;max-width:1240px;margin:0 auto;aspect-ratio:16/9;object-fit:cover;max-height:420px}
+header h1{font-size:clamp(20px,4.4vw,32px);font-weight:900;line-height:1.1}
+header h1 span{display:block;font-size:.5em;font-weight:700;color:var(--mute);letter-spacing:.02em}
+header p{margin:14px 0 0;color:#d8d8d8;max-width:60ch}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.facts span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
-.facts b{color:#ffd2b0}
+.facts span{background:#1e1e1e;border:1px solid #333;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.facts b{color:var(--acc)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
 .search{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
 main{padding:18px 0}
 .sec h2{font-size:24px;margin:22px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
@@ -37,28 +46,25 @@ main{padding:18px 0}
 .pic{aspect-ratio:1;background:#fff;display:grid;place-items:center;border:0;padding:0;width:100%;position:relative}
 .pic img{width:100%;height:100%;object-fit:contain}
 .ph{width:100%;height:100%;display:grid;place-items:center;background:var(--blue2);color:var(--blue);font:800 15px Archivo,sans-serif;text-align:center;padding:14px}
-:root[data-theme=dark] .ph{color:#9db7ee}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ph{color:#9db7ee}}
 .ph svg{width:44%;height:auto;opacity:.85;display:block;margin:0 auto 8px}
-.tag{position:absolute;top:8px;left:8px;background:var(--acc);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px}
+.tag{position:absolute;top:8px;left:8px;background:var(--acc);color:var(--on);font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px}
 .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .info h3{font:600 14.5px/1.3 Inter,sans-serif}
 .price{font:800 20px Archivo,sans-serif}
 .info>[data-ctrl]{margin-top:auto}
-.add{width:100%;height:44px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:600}
+.add{width:100%;height:44px;border-radius:10px;border:0;background:var(--blue);color:var(--on);font-weight:700}
 .qty{margin-top:auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:44px;border-radius:10px;background:var(--blue2);text-align:center;font-weight:700}
 .qty button{height:44px;border:0;background:none;font-size:22px;font-weight:700;color:var(--blue)}
-:root[data-theme=dark] .qty button{color:#9db7ee}
 .empty{color:var(--mute);padding:40px 0;text-align:center}
 .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:none}
 .cartbar.on{display:block}
-.cartbar button{width:100%;max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:54px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;padding:0 18px}
+.cartbar button{width:100%;max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:54px;border:0;border-radius:14px;background:var(--acc);color:var(--on);font-weight:800;font-size:17px;padding:0 18px}
 .how{background:var(--card);border-top:1px solid var(--line);padding:28px 0 36px;margin-top:24px}
 .how h2{font-size:26px;margin-bottom:14px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:0;margin:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;padding-left:44px;position:relative;color:var(--mute)}
 .steps li b{display:block;color:var(--ink)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center;font-weight:800}
 .small{font-size:13px;color:var(--mute);margin-top:18px}
 dialog{border:0;padding:0;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;margin:auto auto 0;background:var(--card);color:var(--ink)}
 @media(min-width:700px){dialog{border-radius:18px;margin:auto}}
@@ -109,8 +115,9 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
 </head>
 <body>
 <header>
+  <div class="wrap top"><img src="logo.jpg" alt="Logo Germán"><h1>GERMÁN<span>HERRAMIENTAS Y ELECTRÓNICA</span></h1></div>
+  <img class="hero" src="portada.jpg" alt="Herramientas, maquinaria y electrónica">
   <div class="wrap">
-    <h1>Germán | Herramientas y Electrónica</h1>
     <p>Herramientas y ferretería en Córdoba, a precio de mayorista. Elegí, mandá el pedido y te lo llevo a tu casa.</p>
     <div class="facts">
       <span>📦 Pedí hoy, <b>te llega mañana</b></span>
