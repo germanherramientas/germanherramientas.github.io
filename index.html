@@ -213,13 +213,14 @@ const card = p => `<article class="card"><button class="pic" type="button" data-
   <div class="info"><h3>${esc(p.nombre)}</h3><div class="price">${money(p.precio)}</div><div data-ctrl="${esc(p.id)}">${ctrl(p)}</div></div></article>`;
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const CATIMG = {'Combos': 'cat/combos.jpg'};
 const liveCats = () => data.categorias.filter(c => data.productos.some(p => p.stock && p.cat === c));
 function home() {
   $('#list').innerHTML = `<h2 class="hh">¿Qué estás buscando?</h2><div class="cats">${liveCats().map(c => {
     const ps = data.productos.filter(p => p.stock && p.cat === c);
     const f = ps.find(p => p.foto);
     const img = f ? f.id : (ps.find(p => p.fotos && p.fotos.length) || {fotos: []}).fotos[0];
-    return `<button class="cat" type="button" data-cat="${esc(c)}">${img ? `<img src="img/${esc(img)}.jpg" alt="" loading="lazy">` : '<span></span>'}<b>${esc(c)}</b><small>${ps.length} producto${ps.length === 1 ? '' : 's'}</small></button>`;
+    return `<button class="cat" type="button" data-cat="${esc(c)}">${CATIMG[c] ? `<img src="${CATIMG[c]}" alt="" loading="lazy">` : img ? `<img src="img/${esc(img)}.jpg" alt="" loading="lazy">` : '<span></span>'}<b>${esc(c)}</b><small>${ps.length} producto${ps.length === 1 ? '' : 's'}</small></button>`;
   }).join('')}</div>`;
 }
 function render() {
