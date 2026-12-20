@@ -47,7 +47,7 @@ for r in wb['Combos'].iter_rows(min_row=2, values_only=True):
                   'desc': 'Incluye: ' + r[2] + '.' + (lambda a: f' Ahorrás ${a:,} contra comprarlos por separado.'.replace(',', '.') if a > 0 else '')(sum(sheet[x][0] for x in codes if x in sheet) - int(r[6])),
                   'stock': all(en_stock(x) for x in codes), 'foto': False,
                   'fotos': [x for x in codes if byid.get(x, {}).get('foto')], 'incluye': codes})
-ECATS = ['Combos regalo', 'Audio', 'Relojes', 'Gamer y tecnología', 'Cocina']
+ECATS = ['Combos regalo', 'Auriculares', 'Audio', 'Relojes', 'Gamer y tecnología', 'Celular y carga', 'Linternas', 'Cocina']
 import os as _os
 for c, n, cat, precio, d in json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'electronica.json'))):
     prods.append({'id': c, 'nombre': n, 'cat': cat, 'precio': precio, 'desc': d, 'stock': (c in live) if live is not None else True, 'foto': c in fotos, 'sec': 'e'})

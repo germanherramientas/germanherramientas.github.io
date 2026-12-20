@@ -1,27 +1,1220 @@
 [
-["999863","Combo Smartwatch + Auriculares Inalámbricos + Accesorios","Combos regalo",39000,"Smartwatch con auriculares inalámbricos, cargador y funda protectora. Un regalo completo en una sola caja."],
-["999864","Combo Smartwatch con Pulseras y Accesorios","Combos regalo",42000,"Smartwatch con varias pulseras para cambiarle el estilo, más accesorios. Listo para regalar."],
-["2389","Combo Auriculares Vincha P9 + Smartwatch","Combos regalo",36000,"Auriculares vincha bluetooth P9 más un smartwatch. Dos regalos en uno."],
-["202049","Barra de Sonido Bluetooth 70 cm","Audio",62000,"Barra de sonido inalámbrica para la tele o la compu. Conexión por bluetooth."],
-["546377","Parlante 8\" con Luces y Micrófono","Audio",45000,"Parlante bluetooth de 8 pulgadas con luces y micrófono para karaoke."],
-["05215","Radio Retro AM/FM con Bluetooth","Audio",45000,"Radio de estilo retro con AM, FM y bluetooth para escuchar música del celular."],
-["999964","Despertador con Parlante Bluetooth","Audio",42000,"Reloj despertador con parlante bluetooth recargable. Ideal para la mesa de luz."],
-["5207","Micrófonos Inalámbricos x2","Audio",36000,"Par de micrófonos inalámbricos para karaoke, fiestas o eventos."],
-["999709","Amplificador de Voz con Micrófono Vincha","Audio",24000,"Amplificador portátil con micrófono de vincha. Para clases, guías o ventas."],
-["999866","Parlante Bluetooth 4\" con Luces RGB","Audio",19000,"Parlante bluetooth de 4 pulgadas con luces de colores."],
-["202158","Auriculares Inalámbricos Infantiles de Personajes","Audio",19000,"Auriculares bluetooth con diseño de personajes. Regalo ideal para chicos."],
-["999859","Auriculares Bluetooth Deportivos tipo Gancho","Audio",18000,"Auriculares inalámbricos con gancho a la oreja, no se caen al entrenar."],
-["768543","Parlante Bluetooth 3\" con Luces RGB","Audio",15000,"Parlante bluetooth chico con luces de colores."],
-["99134","Auriculares Vincha Bluetooth P9 Pro Max","Audio",14000,"Auriculares vincha inalámbricos P9 Pro Max, plegables."],
-["6850","Auriculares Vincha Bluetooth P9","Audio",13000,"Auriculares vincha inalámbricos P9, plegables."],
-["6541","Smartwatch TK500","Relojes",26000,"Reloj inteligente: notificaciones, pasos y actividad física."],
-["999856","Smartwatch Series I2 con 7 Mallas","Relojes",25000,"Reloj inteligente con 7 mallas intercambiables."],
-["99307","Smartwatch GT7 Ultra","Relojes",24000,"Reloj inteligente de pantalla grande, estilo deportivo."],
-["653455","Consola de Juegos Portátil","Gamer y tecnología",82000,"Consola portátil para jugar en cualquier lado."],
-["99159","Game Stick para TV","Gamer y tecnología",50000,"Se conecta a la tele y trae juegos retro para jugar con controles."],
-["3804","Mini Drone con Cámara S62","Gamer y tecnología",42000,"Mini drone con cámara y control remoto."],
-["999741","Consola Retro 400 Juegos con Control","Gamer y tecnología",32000,"Consola retro con 400 juegos clásicos incluidos y control."],
-["3345","Mini Impresora Térmica Portátil","Gamer y tecnología",24000,"Imprime fotos, notas y stickers desde el celular, sin tinta."],
-["99117","Set de Desayuno: Horno + Cafetera + Plancha","Cocina",85000,"Tres en uno: horno eléctrico, cafetera y plancha para el desayuno."],
-["99455","Freidora de Aire 3,5 L","Cocina",68000,"Freidora sin aceite de 3,5 litros. Comidas más sanas y rápidas."]
+[
+"999863",
+"Combo Smartwatch + Auriculares Inalámbricos + Accesorios",
+"Combos regalo",
+39000,
+"Smartwatch con auriculares inalámbricos, cargador y funda protectora. Un regalo completo en una sola caja."
+],
+[
+"999864",
+"Combo Smartwatch con Pulseras y Accesorios",
+"Combos regalo",
+42000,
+"Smartwatch con varias pulseras para cambiarle el estilo, más accesorios. Listo para regalar."
+],
+[
+"2389",
+"Combo Auriculares Vincha P9 + Smartwatch",
+"Combos regalo",
+36000,
+"Auriculares vincha bluetooth P9 más un smartwatch. Dos regalos en uno."
+],
+[
+"202049",
+"Barra de Sonido Bluetooth 70 cm",
+"Audio",
+62000,
+"Barra de sonido inalámbrica para la tele o la compu. Conexión por bluetooth."
+],
+[
+"546377",
+"Parlante 8\" con Luces y Micrófono",
+"Audio",
+45000,
+"Parlante bluetooth de 8 pulgadas con luces y micrófono para karaoke."
+],
+[
+"05215",
+"Radio Retro AM/FM con Bluetooth",
+"Audio",
+45000,
+"Radio de estilo retro con AM, FM y bluetooth para escuchar música del celular."
+],
+[
+"999964",
+"Despertador con Parlante Bluetooth",
+"Audio",
+42000,
+"Reloj despertador con parlante bluetooth recargable. Ideal para la mesa de luz."
+],
+[
+"5207",
+"Micrófonos Inalámbricos x2",
+"Audio",
+36000,
+"Par de micrófonos inalámbricos para karaoke, fiestas o eventos."
+],
+[
+"999709",
+"Amplificador de Voz con Micrófono Vincha",
+"Audio",
+24000,
+"Amplificador portátil con micrófono de vincha. Para clases, guías o ventas."
+],
+[
+"999866",
+"Parlante Bluetooth 4\" con Luces RGB",
+"Audio",
+19000,
+"Parlante bluetooth de 4 pulgadas con luces de colores."
+],
+[
+"999859",
+"Auriculares Bluetooth Deportivos tipo Gancho",
+"Auriculares",
+18000,
+"Auriculares inalámbricos con gancho a la oreja, no se caen al entrenar."
+],
+[
+"768543",
+"Parlante Bluetooth 3\" con Luces RGB",
+"Audio",
+15000,
+"Parlante bluetooth chico con luces de colores."
+],
+[
+"99134",
+"Auriculares Vincha Bluetooth P9 Pro Max",
+"Auriculares",
+14000,
+"Auriculares vincha inalámbricos P9 Pro Max, plegables."
+],
+[
+"6850",
+"Auriculares Vincha Bluetooth P9",
+"Auriculares",
+13000,
+"Auriculares vincha inalámbricos P9, plegables."
+],
+[
+"6541",
+"Smartwatch TK500",
+"Relojes",
+26000,
+"Reloj inteligente: notificaciones, pasos y actividad física."
+],
+[
+"999856",
+"Smartwatch Series I2 con 7 Mallas",
+"Relojes",
+25000,
+"Reloj inteligente con 7 mallas intercambiables."
+],
+[
+"99307",
+"Smartwatch GT7 Ultra",
+"Relojes",
+24000,
+"Reloj inteligente de pantalla grande, estilo deportivo."
+],
+[
+"653455",
+"Consola de Juegos Portátil",
+"Gamer y tecnología",
+82000,
+"Consola portátil para jugar en cualquier lado."
+],
+[
+"99159",
+"Game Stick para TV",
+"Gamer y tecnología",
+50000,
+"Se conecta a la tele y trae juegos retro para jugar con controles."
+],
+[
+"3804",
+"Mini Drone con Cámara S62",
+"Gamer y tecnología",
+42000,
+"Mini drone con cámara y control remoto."
+],
+[
+"999741",
+"Consola Retro 400 Juegos con Control",
+"Gamer y tecnología",
+32000,
+"Consola retro con 400 juegos clásicos incluidos y control."
+],
+[
+"3345",
+"Mini Impresora Térmica Portátil",
+"Gamer y tecnología",
+24000,
+"Imprime fotos, notas y stickers desde el celular, sin tinta."
+],
+[
+"99117",
+"Set de Desayuno: Horno + Cafetera + Plancha",
+"Cocina",
+85000,
+"Tres en uno: horno eléctrico, cafetera y plancha para el desayuno."
+],
+[
+"99455",
+"Freidora de Aire 3,5 L",
+"Cocina",
+68000,
+"Freidora sin aceite de 3,5 litros. Comidas más sanas y rápidas."
+],
+[
+"999755",
+"Linterna a Pilas",
+"Linternas",
+5500,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"95119",
+"Linterna Busca Huella con Trípode",
+"Linternas",
+33500,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"1234",
+"Linterna COB Recargable USB Caja Verde",
+"Linternas",
+9500,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"90611",
+"Linterna con Encendedor",
+"Linternas",
+6000,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"5113",
+"Linterna de Foco 90000 Lumens",
+"Linternas",
+49000,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"4751",
+"Linterna Llavero",
+"Linternas",
+12500,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"6956369668662",
+"Linterna Minera a Pila",
+"Linternas",
+5500,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"06221",
+"Linterna Minera con Sensor de Movimiento",
+"Linternas",
+13000,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"99207",
+"Linterna Multifuncional para Autos",
+"Linternas",
+18500,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"896117",
+"Linterna Solar con Foco Externo",
+"Linternas",
+42000,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"486226",
+"Linterna Táctica",
+"Linternas",
+20000,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"999655",
+"Linterna Táctica Ultrapotente",
+"Linternas",
+23500,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"265416",
+"Linterna Triple Luz 20W",
+"Linternas",
+27500,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"99216",
+"Luz de Emergencia 10W + 20 LED",
+"Linternas",
+13500,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"1000001",
+"Luz Minera Multifuncional",
+"Linternas",
+10000,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"999671",
+"Reflector Recargable 42W",
+"Linternas",
+33000,
+"Linterna nueva, práctica para casa, auto o camping."
+],
+[
+"999718",
+"Amplificador Portátil con Micrófono",
+"Audio",
+25000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"1749",
+"Auto Parlante con Bluetooth P338T",
+"Audio",
+24000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999580",
+"Auto Parlante con Bluetooth P378",
+"Audio",
+32000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"202056",
+"Home Theater 3.1 25000W",
+"Audio",
+115500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"64656",
+"Parlante 4\" con Luces RGB",
+"Audio",
+32000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"097643",
+"Parlante 4\" con Luz RGB y Micrófono",
+"Audio",
+47000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999867",
+"Parlante 4\" con Panel Solar y Correa",
+"Audio",
+24000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"67764",
+"Parlante 4\" con Triple Luz RGB",
+"Audio",
+43500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999823",
+"Parlante 8\" Bluetooth GTS-1802",
+"Audio",
+47000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999822",
+"Parlante 8\" Bluetooth GTS-2047",
+"Audio",
+47000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999824",
+"Parlante 8\" Bluetooth GTS-2095",
+"Audio",
+47000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999826",
+"Parlante 8\" Bluetooth GTS-2161",
+"Audio",
+47000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999819",
+"Parlante 8\" Bluetooth GTS-2385",
+"Audio",
+47000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"99150",
+"Parlante 8,5\" con Trípode y Luces RGB S810",
+"Audio",
+135000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"202135",
+"Parlante 8,5\" con Trípode y Luces RGB S812",
+"Audio",
+135000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"11867",
+"Parlante Bluetooth 3\"",
+"Audio",
+13000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"2152",
+"Parlante Bluetooth Doble 3\"",
+"Audio",
+24000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"99679",
+"Parlante Bluetooth 6.5\"",
+"Audio",
+37000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"963963",
+"Parlante Bluetooth Inalámbrico",
+"Audio",
+19000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999827",
+"Parlante Bluetooth 3\" con Linterna Solar",
+"Audio",
+25000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"6544",
+"Parlante Doble 6,5\"",
+"Audio",
+51000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999897",
+"Parlante Ducha",
+"Audio",
+11500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"28667",
+"Parlante Infantil Perrito",
+"Audio",
+36500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"390421",
+"Radio Recargable Decorativa",
+"Audio",
+29500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"1246",
+"Radio Solar Recargable",
+"Audio",
+24000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999830",
+"Radio 3\" Recargable con Linterna KTF-1650",
+"Audio",
+32000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999829",
+"Radio 3\" Recargable con Linterna KTF-1651",
+"Audio",
+32000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999828",
+"Radio 3\" Recargable con Linterna (a pila)",
+"Audio",
+34000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"104066",
+"Radio AM/FM Recargable y a Pila",
+"Audio",
+15500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"206315",
+"Radio con Parlante FM y Bluetooth",
+"Audio",
+24500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"604645",
+"Radio Dual AM/FM con Parlante",
+"Audio",
+42500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"032141",
+"Radio Dual AM/FM con Parlante Bluetooth",
+"Audio",
+33000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"06515",
+"Radio Dual AM/FM con Bluetooth",
+"Audio",
+33000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"988764",
+"Radio Portátil",
+"Audio",
+27000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999712",
+"Radio Portátil AM/FM con Carga Solar",
+"Audio",
+33000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"0523",
+"Radio Recargable con Bluetooth",
+"Audio",
+30500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"34324",
+"Radio Solar con Bluetooth",
+"Audio",
+44000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"1646",
+"Auriculares con Cable y Micrófono (3,5 mm)",
+"Auriculares",
+5000,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"999861",
+"Auriculares Bluetooth tipo Gancho",
+"Auriculares",
+15500,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"999989",
+"Auriculares Comunes con Cable",
+"Auriculares",
+4000,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"99849",
+"Auriculares Inalámbricos M25",
+"Auriculares",
+13500,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"51526",
+"Auriculares Inalámbricos con Pantalla A98",
+"Auriculares",
+47000,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"202095",
+"Auriculares Inalámbricos E6S",
+"Auriculares",
+11500,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"99214",
+"Auriculares Inalámbricos M10",
+"Auriculares",
+11000,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"5172",
+"Auriculares Inalámbricos Ultrapods",
+"Auriculares",
+11500,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"46705",
+"Auriculares Inalámbricos X15",
+"Auriculares",
+12000,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"54565",
+"Auriculares Vincha Bluetooth P47",
+"Auriculares",
+11000,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"36151",
+"Auriculares Vincha con Pantalla Digital",
+"Auriculares",
+20000,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"999212",
+"Auriculares Vincha Infantiles Bluetooth",
+"Auriculares",
+24500,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"032260",
+"Auriculares Bluetooth Vintage Q86",
+"Auriculares",
+12500,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"056204",
+"Auriculares Bluetooth 895B",
+"Auriculares",
+12500,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"99142",
+"Auriculares Inalámbricos M90 Pro",
+"Auriculares",
+12500,
+"Auriculares nuevos, ideales para regalar."
+],
+[
+"99232",
+"Adaptador de Enchufe",
+"Celular y carga",
+4000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"99820",
+"Adaptador HDMI a VGA",
+"Celular y carga",
+14000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"451253",
+"Adaptador Enchufe Universal Viajero",
+"Celular y carga",
+6000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999961",
+"Adaptador Inalámbrico WIFI USB con Antena",
+"Celular y carga",
+10000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"089776",
+"Adaptador Mini USB Bluetooth 5.0",
+"Celular y carga",
+11000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"98765",
+"Hub USB-C a USB con 6 Entradas",
+"Celular y carga",
+9000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"99899",
+"Adaptador VGA a HDMI",
+"Celular y carga",
+14500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999909",
+"Cable Auxiliar 1,5 m",
+"Celular y carga",
+4000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999744",
+"Cable Auxiliar 2 en 1",
+"Celular y carga",
+4000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999910",
+"Cable Auxiliar 3 m",
+"Celular y carga",
+4500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999632",
+"Cable Tipo C a Tipo C 6A",
+"Celular y carga",
+4500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"065010",
+"Cable de Datos 4 en 1",
+"Celular y carga",
+5500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"52510",
+"Cable Micro USB Mallado",
+"Celular y carga",
+5500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"X37",
+"Cable Micro USB 1 m",
+"Celular y carga",
+4500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999896",
+"Cable Micro USB Mallado V8",
+"Celular y carga",
+4500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999895",
+"Cable Micro USB V8 3A",
+"Celular y carga",
+4500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"3460",
+"Cable Tipo C 35W",
+"Celular y carga",
+4000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"3665",
+"Cable Tipo C 6A",
+"Celular y carga",
+5000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"1482",
+"Cable Tipo C a Tipo C 30W",
+"Celular y carga",
+5000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"26116",
+"Cable Tipo C 120W Mallado 1 m",
+"Celular y carga",
+5000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999757",
+"Cable Tipo C compatible PS5",
+"Celular y carga",
+10500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999553",
+"Cable USB para Parlantes 1,5 mm",
+"Celular y carga",
+5000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999551",
+"Cable USB para Parlantes 3,5 mm",
+"Celular y carga",
+5000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999552",
+"Cable USB para Parlantes 5,5 mm",
+"Celular y carga",
+5000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"59594",
+"Cable USB a Tipo C Carga Rápida",
+"Celular y carga",
+4000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999987",
+"Cable USB 3 en 1",
+"Celular y carga",
+5000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"73645",
+"Cable 4 en 1 Reforzado (Tipo C y Lightning)",
+"Celular y carga",
+5500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"3381",
+"Cargador USB con Cable Tipo C 3,8A",
+"Celular y carga",
+6000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"5660",
+"Cargador Micro USB V8 1A",
+"Celular y carga",
+10000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999630",
+"Cargador para Auto 38W (Tipo C y USB)",
+"Celular y carga",
+6000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"026152",
+"Cargador 20W con 2 Puertos USB-C",
+"Celular y carga",
+9500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"4946",
+"Cargador 50W Tipo C",
+"Celular y carga",
+10500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"4908",
+"Cargador 50W Tipo C y USB",
+"Celular y carga",
+11000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999914",
+"Cargador 60W Tipo C",
+"Celular y carga",
+12000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999743",
+"Cargador de Pilas Recargables AA y AAA",
+"Celular y carga",
+11000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"5663",
+"Cargador con Cable Tipo C 2,1A",
+"Celular y carga",
+12000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"200637",
+"Cargador Micro USB con 2 Entradas USB",
+"Celular y carga",
+5500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"99567",
+"Cargador Ultra Rápido PD",
+"Celular y carga",
+12500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999963",
+"Cargador Rápido 68W con Cable Tipo C",
+"Celular y carga",
+10500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"5187",
+"Cargador Tipo C 3A",
+"Celular y carga",
+5500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999852",
+"Cargador Tipo C 45W",
+"Celular y carga",
+11500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"046165",
+"Cargador Tipo C 2,4A",
+"Celular y carga",
+4500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"HY-87W",
+"Cargador Ultra Rápido 150W con Cable",
+"Celular y carga",
+14000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"89008",
+"Fuente de Carga 3 USB + 3 Tipo C",
+"Celular y carga",
+13000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"223365",
+"Fuente de Carga USB-C 68W",
+"Celular y carga",
+11000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"200324",
+"Power Bank 4 en 1 20000 mAh",
+"Celular y carga",
+26000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"A5",
+"Power Bank 2600 mAh",
+"Celular y carga",
+10000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"200168",
+"Power Bank 20000 mAh",
+"Celular y carga",
+13500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"1376",
+"Mouse Inalámbrico",
+"Gamer y tecnología",
+10500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"99814",
+"Mouse Óptico con Cable",
+"Gamer y tecnología",
+5500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"98557",
+"Mouse Gamer con Cable Dinax",
+"Gamer y tecnología",
+9500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"26245",
+"Mouse Gamer con Cable",
+"Gamer y tecnología",
+5500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"15479",
+"Mouse Inalámbrico y Bluetooth",
+"Gamer y tecnología",
+12500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"7100",
+"Teclado + Mouse",
+"Gamer y tecnología",
+15000,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"99829",
+"Teclado con Cable Jite",
+"Gamer y tecnología",
+19500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"1011",
+"Teclado con Cable",
+"Gamer y tecnología",
+15000,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"13304",
+"Teclado Inalámbrico Ultra Delgado",
+"Gamer y tecnología",
+14000,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"063220",
+"Teclado con Cable Xtratech",
+"Gamer y tecnología",
+18500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"201284",
+"Micrófono con Cable DM-701",
+"Audio",
+11000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"DM-993",
+"Micrófono con Cable",
+"Audio",
+5000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"65416",
+"Micrófono Corbatero Inalámbrico x2 (Tipo C)",
+"Audio",
+13500,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"2228",
+"Micrófono Corbatero Inalámbrico",
+"Audio",
+25000,
+"Producto nuevo, ideal para regalar o usar en casa."
+],
+[
+"999524",
+"Brazalete Running para Celular",
+"Celular y carga",
+4000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"036250",
+"Soporte de Celular para Moto",
+"Celular y carga",
+13000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"06041",
+"Soporte de Celular para Auto",
+"Celular y carga",
+12000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999726",
+"Soporte para Celular 360°",
+"Celular y carga",
+5500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999519",
+"Soporte para Notebook",
+"Celular y carga",
+9000,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"1877",
+"Soporte de Celular Giratorio",
+"Celular y carga",
+9500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"4436",
+"Trípode Extensible 2 m para Aro de Luz",
+"Celular y carga",
+12500,
+"Accesorio nuevo para celular, compu o auto."
+],
+[
+"999915",
+"Reloj de Pared Dinax",
+"Relojes",
+15000,
+"Producto nuevo, ideal para regalar."
+],
+[
+"999771",
+"Reloj Despertador Cubo",
+"Relojes",
+11000,
+"Producto nuevo, ideal para regalar."
+],
+[
+"999912",
+"Reloj Despertador Digital Multifunción",
+"Relojes",
+19000,
+"Producto nuevo, ideal para regalar."
+],
+[
+"95641",
+"Smartwatch con 4 Mallas",
+"Relojes",
+31000,
+"Producto nuevo, ideal para regalar."
+],
+[
+"999858",
+"Combo Smartwatch + Auriculares + Parlante + Cargadores",
+"Combos regalo",
+48000,
+"Smartwatch con auriculares, parlante y cargadores. Un regalo completo."
+],
+[
+"999860",
+"Smartwatch Redondo Macaron",
+"Relojes",
+14000,
+"Producto nuevo, ideal para regalar."
+],
+[
+"200050",
+"Consola Retro 400 Juegos",
+"Gamer y tecnología",
+20500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"999727",
+"Consola Retro 400 Juegos LT",
+"Gamer y tecnología",
+20500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"999732",
+"Drone X80 con Cámara y Control",
+"Gamer y tecnología",
+51500,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"999813",
+"Drone V888 con Control Remoto",
+"Gamer y tecnología",
+64000,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"999815",
+"Cámara de Bolsillo 4K",
+"Gamer y tecnología",
+101000,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"71261",
+"Set Gamer para Celular",
+"Gamer y tecnología",
+49000,
+"Producto nuevo. Ideal para regalar."
+],
+[
+"999804",
+"Walkie Talkie BF-06",
+"Gamer y tecnología",
+47000,
+"Producto nuevo. Ideal para regalar."
+]
 ]
