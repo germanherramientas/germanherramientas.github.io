@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Germán Herramientas</title>
+<meta name="claude:search" content="Tienda online de herramientas en Córdoba: catálogo por categorías con precios, carrito y formulario de pedido. El cliente elige productos, pone su dirección y el día en que quiere recibirlos, y envía el pedido armado por WhatsApp. Se paga al recibir. Parecida a una tienda de ferretería con envío a domicilio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0d1320);--card:light-dark(#fff,#162033);--ink:light-dark(#111827,#eef2f8);--mute:light-dark(#5b6575,#9aa6ba);--line:light-dark(#e2e7ef,#26324a);--blue:#1747a6;--blue2:light-dark(#e8eefb,#1b2a48);--acc:#ff7a1a;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.08}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--blue);color:#fff;padding:28px 0 22px}
+header h1{font-size:clamp(30px,6vw,48px);font-weight:800}
+header p{margin:8px 0 0;color:#d6e0f5;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.facts b{color:#ffd2b0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.search{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:18px 0}
+.sec h2{font-size:24px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1;background:#fff;display:grid;place-items:center;border:0;padding:0;width:100%;position:relative}
+.pic img{width:100%;height:100%;object-fit:contain}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:var(--blue2);color:var(--blue);font:800 15px Archivo,sans-serif;text-align:center;padding:14px}
+:root[data-theme=dark] .ph{color:#9db7ee}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ph{color:#9db7ee}}
+.ph svg{width:44%;height:auto;opacity:.85;display:block;margin:0 auto 8px}
+.tag{position:absolute;top:8px;left:8px;background:var(--acc);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font:600 14.5px/1.3 Inter,sans-serif}
+.price{font:800 20px Archivo,sans-serif}
+.info>[data-ctrl]{margin-top:auto}
+.add{width:100%;height:44px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:600}
+.qty{margin-top:auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:44px;border-radius:10px;background:var(--blue2);text-align:center;font-weight:700}
+.qty button{height:44px;border:0;background:none;font-size:22px;font-weight:700;color:var(--blue)}
+:root[data-theme=dark] .qty button{color:#9db7ee}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:none}
+.cartbar.on{display:block}
+.cartbar button{width:100%;max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:54px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;padding:0 18px}
+.how{background:var(--card);border-top:1px solid var(--line);padding:28px 0 36px;margin-top:24px}
+.how h2{font-size:26px;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-left:44px;position:relative;color:var(--mute)}
+.steps li b{display:block;color:var(--ink)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.small{font-size:13px;color:var(--mute);margin-top:18px}
+dialog{border:0;padding:0;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;margin:auto auto 0;background:var(--card);color:var(--ink)}
+@media(min-width:700px){dialog{border-radius:18px;margin:auto}}
+dialog::backdrop{background:rgba(5,10,20,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.dh h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--blue2);font-size:22px}
+.db{padding:16px 18px 22px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .n{font-weight:600;font-size:15px}
+.line .qty{width:132px;height:40px;grid-template-columns:40px 1fr 40px;margin:0}
+.line .qty button{height:40px}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px;margin:14px 0 4px}
+.tot .big{font:800 22px Archivo,sans-serif}
+form{display:grid;gap:12px;margin-top:16px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+label span{font-weight:400;color:var(--mute)}
+input,select,textarea{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+textarea{height:80px;padding:10px 12px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 14px;height:44px;font-weight:500}
+.opts input{width:auto;height:auto}
+.send{display:flex;justify-content:center;align-items:center;height:54px;border-radius:14px;border:0;background:#1fa855;color:#fff;font-weight:700;font-size:17px;text-decoration:none;margin-top:6px}
+.err{color:#d13b2f;font-size:14px;min-height:1em;margin:0}
+.note{background:var(--blue2);border-radius:12px;padding:12px 14px;font-size:14px}
+.detail img{width:100%;max-height:50vh;object-fit:contain;background:#fff;border-radius:12px}
+.detail p{color:var(--mute)}
+.ok{text-align:center;padding:20px 0}
+.ok h3{font-size:24px;margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){.add,.chip{transition:transform .1s}.add:active,.chip:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Germán Herramientas</h1>
+    <p>Herramientas y ferretería en Córdoba, a precio de mayorista. Elegí, mandá el pedido y te lo llevo a tu casa.</p>
+    <div class="facts">
+      <span>📦 Pedí hoy, <b>te llega mañana</b></span>
+      <span>Envío gratis en Nueva Córdoba</span>
+      <span>Pagás al recibir: efectivo o transferencia</span>
+    </div>
+  </div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <input id="q" class="search" type="search" placeholder="Buscar: taladro, candado, pinza..." aria-label="Buscar productos" autocomplete="off">
+    <div class="chips" id="chips" role="toolbar" aria-label="Categorías"></div>
+  </div>
+</div>
+<main class="wrap" id="list"><p class="empty">Cargando catálogo…</p></main>
+<section class="how">
+  <div class="wrap">
+    <h2>Cómo comprar</h2>
+    <ol class="steps">
+      <li><b>Elegí tus productos</b>Sumalos al pedido con el botón Agregar.</li>
+      <li><b>Completá tus datos</b>Nombre, dirección y qué día querés recibirlo.</li>
+      <li><b>Mandá el pedido por WhatsApp</b>Te llega armado y te confirmo por ahí.</li>
+      <li><b>Recibilo y pagá</b>En efectivo o por transferencia cuando te llega.</li>
+    </ol>
+    <p class="small" id="upd"></p>
+  </div>
+</section>
+
+<div class="cartbar" id="cartbar"><button id="opencart" type="button"><span id="cbn">Ver pedido</span><span id="cbt"></span></button></div>
+
+<dialog id="dlgCart" aria-labelledby="ct">
+  <div class="dh"><h2 id="ct">Tu pedido</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="db" id="cartBody">
+    <div id="lines"></div>
+    <div class="tot">
+      <span>Productos</span><span id="tSub"></span>
+      <span>Envío</span><span id="tEnv"></span>
+      <span class="big">Total</span><span class="big" id="tTot"></span>
+    </div>
+    <form id="f" novalidate>
+      <label>Nombre y apellido<input id="fNom" name="nombre" autocomplete="name" required></label>
+      <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">¿Cómo lo recibís?</div>
+        <div class="opts">
+          <label><input type="radio" name="entrega" id="enNC" value="nc" checked>Envío en Nueva Córdoba (gratis)</label>
+          <label><input type="radio" name="entrega" id="enOT" value="otro">Envío a otro barrio ($5.000)</label>
+          <label><input type="radio" name="entrega" id="enRT" value="retiro">Retiro en Nueva Córdoba (gratis)</label>
+        </div></div>
+      <div id="addr" style="display:grid;gap:12px">
+      <label>Dirección <span>calle, número, piso/depto</span><input id="fDir" name="direccion" autocomplete="street-address" required></label>
+      <div class="two">
+        <label id="barL">Barrio<input id="fBar" name="barrio" required></label>
+        <label>Entre calles <span>opcional</span><input id="fRef" name="referencia"></label>
+      </div>
+      </div>
+      <label id="diaL">¿Qué día lo querés recibir?<select id="fDia" name="dia"></select></label>
+      <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Horario que te queda mejor</div>
+        <div class="opts">
+          <label><input type="radio" name="franja" id="frT" value="Tarde" checked>Tarde</label>
+          <label><input type="radio" name="franja" id="frN" value="Noche">Noche</label>
+          <label><input type="radio" name="franja" id="frI" value="Me da igual">Me da igual</label>
+        </div></div>
+      <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">¿Cómo pagás al recibir?</div>
+        <div class="opts">
+          <label><input type="radio" name="pago" id="pgE" value="Efectivo" checked>Efectivo</label>
+          <label><input type="radio" name="pago" id="pgT" value="Transferencia">Transferencia</label>
+        </div></div>
+      <label>Comentarios <span>opcional</span><textarea id="fObs" name="obs" placeholder="Ej: tocar timbre 3B, llamar antes de llegar"></textarea></label>
+      <p class="note">El envío es gratis en Nueva Córdoba y cuesta $5.000 en el resto de Córdoba capital. Si estás fuera de la ciudad, mandá el pedido igual y te digo el costo. Si elegís retirar, te paso por WhatsApp el punto de encuentro en Nueva Córdoba.</p>
+      <p class="err" id="err" role="alert"></p>
+      <a class="send" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="dlgItem" aria-labelledby="it">
+  <div class="dh"><h2 id="it"></h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div class="db detail" id="itemBody"></div>
+</dialog>
+
+<script>
+{
+const WA_NUM = '';   // número del WhatsApp Business, formato 549351XXXXXXX
+const PEDIDOS_URL = '';   // URL de la aplicación web de Apps Script que guarda pedidos en la planilla
+let orderId = '';
+const newId = () => { const d = new Date(); return `T${String(d.getDate()).padStart(2,'0')}${String(d.getMonth()+1).padStart(2,'0')}-${Math.random().toString(36).slice(2,6).toUpperCase()}`; };
+const ENVIO_OTRO = 5000;
+const modo = () => (document.querySelector('input[name=entrega]:checked') || {}).value || 'nc';
+const envio = () => modo() === 'otro' ? ENVIO_OTRO : 0;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString('es-AR');
+const ICON = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8a14 14 0 0 0-13 19L9 45a6 6 0 0 0 9 9l18-18A14 14 0 0 0 55 23l-8 8-9-2-2-9 8-8a14 14 0 0 0-4-4z"/></svg>';
+let data = {productos: [], categorias: []}, byId = {}, cat = 'Todo', q = '';
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('carrito') || '{}') || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem('carrito', JSON.stringify(cart)); } catch (e) {} };
+
+const pic = (p, big) => {
+  const f = p.foto ? p.id : (p.fotos && p.fotos[0]);
+  if (f) return `<img src="img/${esc(f)}.jpg" alt="${esc(p.nombre)}" loading="lazy">`;
+  return `<div class="ph">${big ? '' : ICON}${esc(p.cat)}</div>`;
+};
+const ctrl = p => cart[p.id]
+  ? `<div class="qty"><button type="button" data-dec="${esc(p.id)}" aria-label="Quitar uno">−</button><span>${cart[p.id]}</span><button type="button" data-inc="${esc(p.id)}" aria-label="Sumar uno">+</button></div>`
+  : `<button class="add" type="button" data-inc="${esc(p.id)}">Agregar</button>`;
+const card = p => `<article class="card"><button class="pic" type="button" data-see="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}">${pic(p)}${p.cat === 'Combos' ? '<span class="tag">Combo</span>' : ''}</button>
+  <div class="info"><h3>${esc(p.nombre)}</h3><div class="price">${money(p.precio)}</div><div data-ctrl="${esc(p.id)}">${ctrl(p)}</div></div></article>`;
+
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function render() {
+  const vis = data.productos.filter(p => p.stock && (cat === 'Todo' || p.cat === cat) && (!q || norm(p.nombre + ' ' + p.cat + ' ' + p.desc).includes(q)));
+  const cats = data.categorias.filter(c => vis.some(p => p.cat === c));
+  $('#list').innerHTML = vis.length ? cats.map(c => `<section class="sec"><h2>${esc(c)}</h2><div class="grid">${vis.filter(p => p.cat === c).map(card).join('')}</div></section>`).join('')
+    : '<p class="empty">No encontramos productos con esa búsqueda.</p>';
+}
+function chips() {
+  const cs = ['Todo', ...data.categorias.filter(c => data.productos.some(p => p.stock && p.cat === c))];
+  $('#chips').innerHTML = cs.map(c => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('');
+}
+const items = () => Object.entries(cart).filter(([id, n]) => byId[id] && byId[id].stock && n > 0).map(([id, n]) => ({p: byId[id], n}));
+const subtotal = () => items().reduce((s, i) => s + i.p.precio * i.n, 0);
+function refreshCart() {
+  const it = items(), n = it.reduce((s, i) => s + i.n, 0);
+  $('#cartbar').classList.toggle('on', n > 0);
+  $('#cbn').textContent = `Ver pedido (${n})`;
+  $('#cbt').textContent = money(subtotal());
+  document.querySelectorAll('[data-ctrl]').forEach(el => { const p = byId[el.dataset.ctrl]; if (p) el.innerHTML = ctrl(p); });
+  $('#lines').innerHTML = it.length ? it.map(({p, n}) => `<div class="line"><span class="n">${esc(p.nombre)}</span><span>${money(p.precio * n)}</span>
+    <span style="color:var(--mute);font-size:14px">${money(p.precio)} c/u</span>${ctrl(p)}</div>`).join('') : '<p class="empty">Tu pedido está vacío.</p>';
+  const s = subtotal();
+  $('#tSub').textContent = money(s); $('#tEnv').textContent = modo() === 'retiro' ? 'Retiro (gratis)' : envio() ? money(envio()) : 'Gratis'; $('#tTot').textContent = money(it.length ? s + envio() : 0);
+  $('#barL').style.display = modo() === 'nc' ? 'none' : '';
+  $('#addr').style.display = modo() === 'retiro' ? 'none' : 'grid';
+  $('#diaL').firstChild.textContent = modo() === 'retiro' ? '¿Qué día lo querés retirar?' : '¿Qué día lo querés recibir?';
+  updateLink();
+}
+function change(id, d) {
+  cart[id] = Math.max(0, (cart[id] || 0) + d);
+  if (!cart[id]) delete cart[id];
+  save(); refreshCart();
+}
+function days() {
+  const out = [], names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date(); d.setDate(d.getDate() + i);
+    const txt = `${names[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`;
+    out.push(`<option value="${txt}">${i === 1 ? 'Mañana, ' : ''}${txt.charAt(0).toUpperCase() + txt.slice(1)}</option>`);
+  }
+  $('#fDia').innerHTML = out.join('');
+}
+const val = id => $('#' + id).value.trim();
+const radio = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || '';
+function message() {
+  const it = items(), s = subtotal();
+  if (!orderId) orderId = newId();
+  const L = [`Hola Germán! Quiero hacer este pedido (N° ${orderId}):`, ''];
+  it.forEach(({p, n}) => L.push(`• ${n} x ${p.nombre} (cód. ${p.id}) - ${money(p.precio * n)}`));
+  const m = modo();
+  L.push('', `Productos: ${money(s)}`, `Envío: ${m === 'retiro' ? 'retira en Nueva Córdoba' : envio() ? money(envio()) : 'gratis (Nueva Córdoba)'}`, `*Total: ${money(s + envio())}*`, '',
+    `Nombre: ${val('fNom')}`);
+  if (m !== 'retiro') { L.push(`Dirección: ${val('fDir')}`, `Barrio: ${m === 'nc' ? 'Nueva Córdoba' : val('fBar')}`); if (val('fRef')) L.push(`Entre calles: ${val('fRef')}`); }
+  L.push(`${m === 'retiro' ? 'Retiro' : 'Entrega'}: ${$('#fDia').value}, ${radio('franja').toLowerCase()}`, `Pago al recibir: ${radio('pago')}`);
+  if (val('fObs')) L.push(`Comentarios: ${val('fObs')}`);
+  return L.join('\n');
+}
+function missing() {
+  if (!items().length) return 'Agregá al menos un producto.';
+  const need = modo() === 'retiro' ? [['fNom','tu nombre']] : modo() === 'nc' ? [['fNom','tu nombre'],['fDir','la dirección']] : [['fNom','tu nombre'],['fDir','la dirección'],['fBar','el barrio']];
+  const m = need.filter(([id]) => !val(id)).map(x => x[1]);
+  return m.length ? 'Falta completar ' + m.join(', ') + '.' : '';
+}
+function updateLink() {
+  $('#send').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(message())}`;
+}
+$('#f').addEventListener('input', () => { $('#err').textContent = ''; refreshCart(); });
+$('#f').addEventListener('submit', e => e.preventDefault());
+$('#send').addEventListener('click', e => {
+  const m = missing();
+  if (m) { e.preventDefault(); $('#err').textContent = m; return; }
+  updateLink();
+  if (PEDIDOS_URL) {
+    const it = items(), m = modo();
+    const body = JSON.stringify({id: orderId, nombre: val('fNom'), productos: it.map(({p, n}) => `${n} x ${p.nombre} (${p.id})`).join('; '),
+      total: subtotal() + envio(), entrega: m === 'retiro' ? 'Retira en Nueva Córdoba' : m === 'nc' ? 'Envío Nueva Córdoba (gratis)' : 'Envío otro barrio ($5.000)',
+      direccion: m === 'retiro' ? '' : val('fDir'), barrio: m === 'retiro' ? '' : m === 'nc' ? 'Nueva Córdoba' : val('fBar'), referencia: m === 'retiro' ? '' : val('fRef'),
+      dia: $('#fDia').value, franja: radio('franja'), pago: radio('pago'), obs: val('fObs')});
+    try { fetch(PEDIDOS_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body, keepalive: true}).catch(() => {}); } catch (err) {}
+  }
+  setTimeout(() => {
+    orderId = '';
+    cart = {}; save(); refreshCart();
+    $('#cartBody').insertAdjacentHTML('afterbegin', '<div class="ok" id="okmsg"><h3>¡Listo!</h3><p>Se abrió WhatsApp con tu pedido. Si no se abrió, tocá de nuevo el botón verde. Te confirmo por ahí.</p></div>');
+  }, 400);
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-inc],[data-dec],[data-cat],[data-see],[data-close],#opencart');
+  if (!t) return;
+  if (t.dataset.inc) change(t.dataset.inc, 1);
+  else if (t.dataset.dec) change(t.dataset.dec, -1);
+  else if (t.dataset.cat) { cat = t.dataset.cat; chips(); render(); window.scrollTo({top: $('header').offsetHeight, behavior: 'smooth'}); }
+  else if (t.dataset.see) {
+    const p = byId[t.dataset.see];
+    $('#it').textContent = p.nombre;
+    $('#itemBody').innerHTML = `${pic(p, true)}<p>${esc(p.desc)}</p><p>📦 Pedilo con un día de anticipación.</p><div class="price" style="margin-bottom:12px">${money(p.precio)}</div><div data-ctrl="${esc(p.id)}">${ctrl(p)}</div>`;
+    $('#dlgItem').showModal();
+  }
+  else if (t.id === 'opencart') { document.getElementById('okmsg')?.remove(); refreshCart(); $('#dlgCart').showModal(); }
+  else if (t.dataset.close !== undefined) t.closest('dialog').close();
+});
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+let tq;
+$('#q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { q = norm(e.target.value.trim()); render(); }, 120); });
+
+days();
+fetch('productos.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
+  data = d; byId = Object.fromEntries(d.productos.map(p => [p.id, p]));
+  chips(); render(); refreshCart();
+  $('#upd').textContent = `Stock actualizado el ${d.actualizado}. Lo que no aparece está sin stock por ahora.`;
+}).catch(() => { $('#list').innerHTML = '<p class="empty">No se pudo cargar el catálogo. Probá recargar la página.</p>'; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
