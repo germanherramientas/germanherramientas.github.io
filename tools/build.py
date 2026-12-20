@@ -50,7 +50,7 @@ for r in wb['Combos'].iter_rows(min_row=2, values_only=True):
 ECATS = ['Combos regalo', 'Audio', 'Relojes', 'Gamer y tecnología', 'Cocina']
 import os as _os
 for c, n, cat, precio, d in json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'electronica.json'))):
-    prods.append({'id': c, 'nombre': n, 'cat': cat, 'precio': precio, 'desc': d, 'stock': True, 'foto': c in fotos, 'sec': 'e'})
+    prods.append({'id': c, 'nombre': n, 'cat': cat, 'precio': precio, 'desc': d, 'stock': (c in live) if live is not None else True, 'foto': c in fotos, 'sec': 'e'})
 HCATS = list(ORDER)
 ORDER = HCATS + ECATS
 prods.sort(key=lambda p: (ORDER.index(p['cat']), -p['precio']))
