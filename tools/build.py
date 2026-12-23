@@ -14,13 +14,13 @@ CAT = {'Sets y maletines':'Sets y maletines','Herramientas eléctricas':'Eléctr
 OVR = {}
 def put(cat, codes):
     for c in codes.split(): OVR[c] = cat
-put('Electricidad','12553 99189 785278 999574 06326 999587 999586 999956 5102')
+put('Electricidad','12553 99189 785278 999574 06326 999587 999586 999956 5102 EC-18')
 put('Mechas, discos y brocas','99199 98328 875674 6088 999742 4205 999831 2112')
-put('Cosas chicas','99061 999932 999591 24171 999590 999798 999695 36524 999871 999619')
+put('Cosas chicas','99061 999932 999591 24171 999590 999798 999695 36524 999871 999619 486234')
 put('Plomería','78608 999725 03369 999666')
 put('Pintura','6082 65228 062040')
 put('Aceites y gas','223344 98701 999724 90548 98700 999933')
-put('Protección','999970 999792 999665')
+put('Protección','999970 999792 999665 866433')
 ORDER = ['Combos','Sets y maletines','Eléctricas','Jardín','Llaves, tubos y puntas','Pinzas, martillos y manuales',
  'Cosas chicas','Electricidad','Mechas, discos y brocas','Plomería','Pintura','Aceites y gas','Protección',
  'Medición','Moto, auto y seguridad','Escaleras']
