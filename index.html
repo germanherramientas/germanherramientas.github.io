@@ -142,7 +142,7 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
       <li><span class="n">3</span><span><b>Mandá el pedido</b>Se abre WhatsApp con todo listo.</span></li>
       <li><span class="n">4</span><span><b>Te lo llevo</b>Pagás al recibir, efectivo o transferencia.</span></li>
     </ol>
-    <p class="envios">⏰ <b>Pedí antes de las 16 h y te llega hoy</b>, desde las 18 h. Después de las 16 h, sale mañana.<br>🚚 <b>Envío gratis en Nueva Córdoba</b> y $5.000 al resto de Córdoba. ¿Otra localidad? <a href="https://wa.me/5493518084727?text=Hola%20Germ%C3%A1n%2C%20quer%C3%ADa%20consultar%20por%20un%20env%C3%ADo%20a%20" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Consultame por WhatsApp</a>.</p>
+    <p class="envios">⏰ <b>Pedí antes de las 16 h y te llega hoy.</b><br>🚚 Hacemos envíos, gratis en Nueva Córdoba.</p>
   </div>
 </header>
 <div class="bar">
@@ -162,8 +162,7 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
     <div id="lines"></div>
     <div id="sug"></div>
     <div class="tot">
-      <span>Productos</span><span id="tSub"></span>
-      <span>Envío</span><span id="tEnv"></span>
+      <span hidden id="tSub"></span>
       <span class="big">Total</span><span class="big" id="tTot"></span>
     </div>
     <form id="f" novalidate>
@@ -171,7 +170,7 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
       <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">¿Cómo lo recibís?</div>
         <div class="opts">
           <label><input type="radio" name="entrega" id="enNC" value="nc" checked>Envío en Nueva Córdoba (gratis)</label>
-          <label><input type="radio" name="entrega" id="enOT" value="otro">Envío a cualquier barrio de Córdoba ($5.000)</label>
+          <label><input type="radio" name="entrega" id="enEV" value="envio">Necesito envío a otro barrio</label>
           <label><input type="radio" name="entrega" id="enRT" value="retiro">Retiro en Nueva Córdoba (gratis)</label>
         </div></div>
       <div id="addr" style="display:grid;gap:12px">
@@ -188,7 +187,7 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
           <label><input type="radio" name="pago" id="pgT" value="Transferencia">Transferencia</label>
         </div></div>
       <label>Comentarios <span>opcional</span><textarea id="fObs" name="obs" placeholder="Ej: tocar timbre 3B, llamar antes de llegar"></textarea></label>
-      <p class="note">¿Fuera de Córdoba capital? Mandá el pedido y te digo el costo. Si retirás, te paso el punto de encuentro por WhatsApp.</p>
+      <p class="note">El envío a otros barrios lo coordinamos por WhatsApp.</p>
       <p class="err" id="err" role="alert"></p>
       <a class="send" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
     </form>
@@ -206,9 +205,8 @@ const WA_NUM = '5493518084727';   // número del WhatsApp Business, formato 5493
 const PEDIDOS_URL = 'https://script.google.com/macros/s/AKfycbwbCOqhZIyNuuBrDQavhKHMcjuyr8Ua_9UK2estYf_E_g9WjeUBOp2oXPQE2_MZIT48Wg/exec';   // URL de la aplicación web de Apps Script que guarda pedidos en la planilla
 let orderId = '';
 const newId = () => { const d = new Date(); return `T${String(d.getDate()).padStart(2,'0')}${String(d.getMonth()+1).padStart(2,'0')}-${Math.random().toString(36).slice(2,6).toUpperCase()}`; };
-const ENVIO_OTRO = 5000;
 const modo = () => (document.querySelector('input[name=entrega]:checked') || {}).value || 'nc';
-const envio = () => modo() === 'otro' ? ENVIO_OTRO : 0;
+const envio = () => 0;   // Nueva Córdoba gratis; el envío a otros barrios se arregla por WhatsApp
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '$' + Math.round(n).toLocaleString('es-AR');
@@ -279,7 +277,8 @@ function refreshCart() {
   $('#lines').innerHTML = it.length ? it.map(({p, n}) => `<div class="line"><span class="n">${esc(p.nombre)}</span><span>${money(p.precio * n)}</span>
     <span style="color:var(--mute);font-size:14px">${money(p.precio)} c/u</span>${ctrl(p)}</div>`).join('') : '<p class="empty">Tu pedido está vacío.</p>';
   const s = subtotal();
-  $('#tSub').textContent = money(s); $('#tEnv').textContent = modo() === 'retiro' ? 'Retiro (gratis)' : envio() ? money(envio()) : 'Gratis'; $('#tTot').textContent = money(it.length ? s + envio() : 0);
+  $('#tSub').textContent = money(s); $('#tTot').textContent = money(it.length ? s + envio() : 0);
+  
   $('#barL').style.display = modo() === 'nc' ? 'none' : '';
   $('#addr').style.display = modo() === 'retiro' ? 'none' : 'grid';
   sugerencias();
@@ -291,8 +290,8 @@ function change(id, d) {
   if (!cart[id]) delete cart[id];
   save(); refreshCart();
 }
-// Pedidos de 9 a 16 h salen el mismo día desde las 18 h (hora de Córdoba). Domingo no hay entrega en el día.
-const CORTE = 16;
+// Pedidos de 10 a 16 h salen el mismo día (hora de Córdoba). Domingo no hay entrega en el día.
+const CORTE = 16, NO_DIAS = ['24/12', '25/12'];   // días sin entregas (d/m)
 function days() {
   const out = [], names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   const ar = new Date(Date.now() - 3 * 3600e3);   // hora de Córdoba (UTC-3, sin horario de verano)
@@ -300,7 +299,8 @@ function days() {
   for (let i = hoy ? 0 : 1; i <= 7; i++) {
     const d = new Date(ar.getTime() + i * 864e5);
     const txt = `${names[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
-    const pre = i === 0 ? 'Hoy desde las 18 h, ' : i === 1 ? 'Mañana, ' : '';
+    if (NO_DIAS.includes(`${d.getUTCDate()}/${d.getUTCMonth() + 1}`)) continue;
+    const pre = i === 0 ? 'Hoy, ' : i === 1 ? 'Mañana, ' : '';
     out.push(`<option value="${i === 0 ? 'HOY ' : ''}${txt}">${pre}${pre ? txt : txt.charAt(0).toUpperCase() + txt.slice(1)}</option>`);
   }
   $('#fDia').innerHTML = out.join('');
@@ -344,10 +344,10 @@ function message() {
   const L = [`Hola Germán! Quiero hacer este pedido (N° ${orderId}):`, ''];
   it.forEach(({p, n}) => L.push(`• ${n} x ${p.nombre} (cód. ${p.id}) - ${money(p.precio * n)}`));
   const m = modo();
-  L.push('', `Productos: ${money(s)}`, `Envío: ${m === 'retiro' ? 'retira en Nueva Córdoba' : envio() ? money(envio()) : 'gratis (Nueva Córdoba)'}`, `*Total: ${money(s + envio())}*`, '',
+  L.push('', `*Total productos: ${money(s)}*`, '',
     `Nombre: ${val('fNom')}`);
   if (m !== 'retiro') { L.push(`Dirección: ${val('fDir')}`, `Barrio: ${m === 'nc' ? 'Nueva Córdoba' : val('fBar')}`); if (val('fRef')) L.push(`Entre calles: ${val('fRef')}`); }
-  L.push(`${m === 'retiro' ? 'Retiro' : 'Entrega'}: ${$('#fDia').value}`, `Pago al recibir: ${radio('pago')}`);
+  L.push(`${m === 'retiro' ? 'Retira en Nueva Córdoba' : m === 'nc' ? 'Envío gratis Nueva Córdoba' : 'Necesita envío (coordinar costo)'}: ${$('#fDia').value}`, `Pago al recibir: ${radio('pago')}`);
   if (val('fObs')) L.push(`Comentarios: ${val('fObs')}`);
   return L.join('\n');
 }
@@ -369,7 +369,7 @@ $('#send').addEventListener('click', e => {
   if (PEDIDOS_URL) {
     const it = items(), m = modo();
     const body = JSON.stringify({id: orderId, nombre: val('fNom'), productos: it.map(({p, n}) => `${n} x ${p.nombre} (${p.id})`).join('; '),
-      total: subtotal() + envio(), entrega: m === 'retiro' ? 'Retira en Nueva Córdoba' : m === 'nc' ? 'Envío Nueva Córdoba (gratis)' : 'Envío otro barrio ($5.000)',
+      total: subtotal() + envio(), entrega: m === 'retiro' ? 'Retira en Nueva Córdoba' : m === 'nc' ? 'Envío Nueva Córdoba (gratis)' : 'Envío otro barrio (a coordinar)',
       direccion: m === 'retiro' ? '' : val('fDir'), barrio: m === 'retiro' ? '' : m === 'nc' ? 'Nueva Córdoba' : val('fBar'), referencia: m === 'retiro' ? '' : val('fRef'),
       dia: $('#fDia').value, pago: radio('pago'), obs: val('fObs')});
     try { fetch(PEDIDOS_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body, keepalive: true}).catch(() => {}); } catch (err) {}
@@ -390,7 +390,7 @@ document.addEventListener('click', e => {
     const p = byId[t.dataset.see];
     $('#it').textContent = p.nombre;
     const inc = (p.incluye || []).map(id => byId[id]).filter(Boolean);
-    $('#itemBody').innerHTML = (inc.length ? `<p style="margin-top:0;font-weight:600;color:var(--ink)">Este combo trae:</p><div class="inc">${inc.map(x => `<figure>${x.foto ? `<img src="img/${esc(x.id)}.jpg" alt="${esc(x.nombre)}" loading="lazy">` : ''}<figcaption>${esc(x.nombre)}</figcaption></figure>`).join('')}</div>` : pic(p, true)) + `<p>${esc(p.desc)}</p><p>⏰ Pedí antes de las 16 h y te llega hoy.</p><div class="price" style="margin-bottom:12px">${money(p.precio)}</div><div data-ctrl="${esc(p.id)}">${ctrl(p)}</div>`;
+    $('#itemBody').innerHTML = (inc.length ? `<p style="margin-top:0;font-weight:600;color:var(--ink)">Este combo trae:</p><div class="inc">${inc.map(x => `<figure>${x.foto ? `<img src="img/${esc(x.id)}.jpg" alt="${esc(x.nombre)}" loading="lazy">` : ''}<figcaption>${esc(x.nombre)}</figcaption></figure>`).join('')}</div>` : pic(p, true)) + `<p>${esc(p.desc)}</p><div class="price" style="margin-bottom:12px">${money(p.precio)}</div><div data-ctrl="${esc(p.id)}">${ctrl(p)}</div>`;
     $('#dlgItem').showModal();
   }
   else if (t.id === 'opencart') { document.getElementById('okmsg')?.remove(); refreshCart(); $('#dlgCart').showModal(); }
