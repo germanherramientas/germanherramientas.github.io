@@ -142,7 +142,7 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
       <li><span class="n">3</span><span><b>Mandá el pedido</b>Se abre WhatsApp con todo listo.</span></li>
       <li><span class="n">4</span><span><b>Te lo llevo</b>Pagás al recibir, efectivo o transferencia.</span></li>
     </ol>
-    <p class="envios">⏰ <b>Pedí antes de las 16 h y te llega hoy.</b><br>🚚 Hacemos envíos, gratis en Nueva Córdoba.</p>
+    <p class="envios"><span id="hoyMsg">⏰ <b>Pedí antes de las 16 h y te llega hoy.</b><br></span>🚚 Hacemos envíos, gratis en Nueva Córdoba.</p>
   </div>
 </header>
 <div class="bar">
@@ -295,7 +295,9 @@ const CORTE = 16, NO_DIAS = ['24/12', '25/12'];   // días sin entregas (d/m)
 function days() {
   const out = [], names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   const ar = new Date(Date.now() - 3 * 3600e3);   // hora de Córdoba (UTC-3, sin horario de verano)
-  const hoy = ar.getUTCHours() < CORTE && ar.getUTCDay() !== 0;
+  const libre = ar.getUTCDay() === 0 || NO_DIAS.includes(`${ar.getUTCDate()}/${ar.getUTCMonth() + 1}`);
+  $('#hoyMsg').hidden = libre;   // domingos y feriados no se promete entrega en el día
+  const hoy = ar.getUTCHours() < CORTE && !libre;
   for (let i = hoy ? 0 : 1; i <= 7; i++) {
     const d = new Date(ar.getTime() + i * 864e5);
     const txt = `${names[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
