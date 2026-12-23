@@ -291,13 +291,15 @@ function change(id, d) {
   save(); refreshCart();
 }
 // Pedidos de 10 a 16 h salen el mismo día (hora de Córdoba). Domingo no hay entrega en el día.
-const CORTE = 16, NO_DIAS = ['24/12', '25/12'];   // días sin entregas (d/m)
+const CORTE = 16, NO_DIAS = ['25/12'];   // días sin entregas (d/m)
+const CORTE_DIA = {'24/12': 0};   // corte distinto ese día (hora; 0 = sin entrega en el día). 24/12: horario de Shangai, a confirmar
 function days() {
   const out = [], names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   const ar = new Date(Date.now() - 3 * 3600e3);   // hora de Córdoba (UTC-3, sin horario de verano)
-  const libre = ar.getUTCDay() === 0 || NO_DIAS.includes(`${ar.getUTCDate()}/${ar.getUTCMonth() + 1}`);
-  $('#hoyMsg').hidden = libre;   // domingos y feriados no se promete entrega en el día
-  const hoy = ar.getUTCHours() < CORTE && !libre;
+  const dm = `${ar.getUTCDate()}/${ar.getUTCMonth() + 1}`, corte = dm in CORTE_DIA ? CORTE_DIA[dm] : CORTE;
+  const libre = ar.getUTCDay() === 0 || NO_DIAS.includes(dm) || corte !== CORTE;
+  $('#hoyMsg').hidden = libre;   // domingos, feriados y días con horario especial: no se muestra el cartel de las 16 h
+  const hoy = ar.getUTCHours() < corte && ar.getUTCDay() !== 0 && !NO_DIAS.includes(dm);
   for (let i = hoy ? 0 : 1; i <= 7; i++) {
     const d = new Date(ar.getTime() + i * 864e5);
     const txt = `${names[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
