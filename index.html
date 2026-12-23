@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Germán Herram.">
 <meta property="og:title" content="Germán | Herramientas y Electrónica">
-<meta property="og:description" content="Herramientas a precio de mayorista en Córdoba. Pedí hoy, te llega mañana.">
+<meta property="og:description" content="Herramientas y electrónica en Córdoba. Pedí antes de las 16 h y te llega hoy.">
 <meta property="og:image" content="https://germanherramientas.github.io/og.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,6 +122,12 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
 .ok{text-align:center;padding:20px 0}
 .ok h3{font-size:24px;margin-bottom:8px}
 @media(prefers-reduced-motion:no-preference){.add,.chip{transition:transform .1s}.add:active,.chip:active{transform:scale(.97)}}
+.sug{margin:4px 0 14px;padding:12px;border:1px dashed var(--acc);border-radius:12px;display:grid;gap:8px}
+.sug>b{font-size:15px}
+.sg{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.sg img,.sg>span:first-child{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px}
+.sg small{display:block;color:var(--mute);font-size:12px}
+.sg button{background:var(--acc);color:#000;border:0;border-radius:999px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
 </style>
 </head>
 <body>
@@ -131,12 +137,12 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
   <div class="wrap how">
     <h2>¿Cómo comprar?</h2>
     <ol class="steps">
-      <li><span class="n">1</span><span><b>Elegí tus productos</b>Tocá “Agregar” en lo que quieras llevar.</span></li>
-      <li><span class="n">2</span><span><b>Completá tus datos</b>Nombre, tu dirección y el día que lo querés recibir.</span></li>
-      <li><span class="n">3</span><span><b>Mandá el pedido</b>Se abre WhatsApp con todo armado, solo tocás enviar.</span></li>
-      <li><span class="n">4</span><span><b>Te lo llevo a tu casa</b>Al día siguiente. Pagás al recibir, en efectivo o transferencia.</span></li>
+      <li><span class="n">1</span><span><b>Elegí tus productos</b>Tocá “Agregar”.</span></li>
+      <li><span class="n">2</span><span><b>Completá tus datos</b>Nombre, dirección y día.</span></li>
+      <li><span class="n">3</span><span><b>Mandá el pedido</b>Se abre WhatsApp con todo listo.</span></li>
+      <li><span class="n">4</span><span><b>Te lo llevo</b>Pagás al recibir, efectivo o transferencia.</span></li>
     </ol>
-    <p class="envios">🚚 <b>Recibilo en tu casa, sin moverte.</b> Te lo llevo a cualquier barrio de Córdoba capital: gratis en Nueva Córdoba y $5.000 en el resto.<br>¿Estás fuera de Córdoba capital? También hago envíos a otras localidades: <a href="https://wa.me/5493518084727?text=Hola%20Germ%C3%A1n%2C%20quer%C3%ADa%20consultar%20por%20un%20env%C3%ADo%20a%20" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">consultame por WhatsApp</a>.</p>
+    <p class="envios">⏰ <b>Pedí antes de las 16 h y te llega hoy</b>, desde las 18 h. Después de las 16 h, sale mañana.<br>🚚 <b>Envío gratis en Nueva Córdoba</b> y $5.000 al resto de Córdoba. ¿Otra localidad? <a href="https://wa.me/5493518084727?text=Hola%20Germ%C3%A1n%2C%20quer%C3%ADa%20consultar%20por%20un%20env%C3%ADo%20a%20" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Consultame por WhatsApp</a>.</p>
   </div>
 </header>
 <div class="bar">
@@ -154,6 +160,7 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
   <div class="dh"><h2 id="ct">Tu pedido</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="db" id="cartBody">
     <div id="lines"></div>
+    <div id="sug"></div>
     <div class="tot">
       <span>Productos</span><span id="tSub"></span>
       <span>Envío</span><span id="tEnv"></span>
@@ -181,7 +188,7 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
           <label><input type="radio" name="pago" id="pgT" value="Transferencia">Transferencia</label>
         </div></div>
       <label>Comentarios <span>opcional</span><textarea id="fObs" name="obs" placeholder="Ej: tocar timbre 3B, llamar antes de llegar"></textarea></label>
-      <p class="note">Hago envíos a toda Córdoba capital: gratis en Nueva Córdoba y $5.000 en el resto. Si estás fuera de la ciudad, mandá el pedido igual y te digo el costo. Si elegís retirar, te paso por WhatsApp el punto de encuentro en Nueva Córdoba.</p>
+      <p class="note">¿Fuera de Córdoba capital? Mandá el pedido y te digo el costo. Si retirás, te paso el punto de encuentro por WhatsApp.</p>
       <p class="err" id="err" role="alert"></p>
       <a class="send" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
     </form>
@@ -228,7 +235,7 @@ const card = p => `<article class="card"><button class="pic" type="button" data-
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const CATIMG = {'Combos': 'cat/combos.jpg', 'Jardín': 'cat/jardin.jpg', 'Cosas chicas': 'cat/cosas-chicas.jpg', 'Pinzas, martillos y manuales': 'cat/manuales.jpg'};
 const liveCats = () => data.categorias.filter(c => data.productos.some(p => p.stock && p.cat === c));
-const ASK = `<div class="ask"><b>¿No encontrás lo que buscás?</b> No todo está en el catálogo y muchas cosas te las puedo conseguir. <a href="https://wa.me/5493518084727?text=Hola%20Germ%C3%A1n%2C%20%C2%BFten%C3%A9s%20" target="_blank" rel="noopener">Preguntame por WhatsApp</a></div>`;
+const ASK = `<div class="ask"><b>¿No encontrás lo que buscás?</b> Muchas cosas te las consigo. <a href="https://wa.me/5493518084727?text=Hola%20Germ%C3%A1n%2C%20%C2%BFten%C3%A9s%20" target="_blank" rel="noopener">Preguntame por WhatsApp</a></div>`;
 const tile = c => {
   const ps = data.productos.filter(p => p.stock && p.cat === c);
   const f = ps.find(p => p.foto);
@@ -275,6 +282,7 @@ function refreshCart() {
   $('#tSub').textContent = money(s); $('#tEnv').textContent = modo() === 'retiro' ? 'Retiro (gratis)' : envio() ? money(envio()) : 'Gratis'; $('#tTot').textContent = money(it.length ? s + envio() : 0);
   $('#barL').style.display = modo() === 'nc' ? 'none' : '';
   $('#addr').style.display = modo() === 'retiro' ? 'none' : 'grid';
+  sugerencias();
   $('#diaL').firstChild.textContent = modo() === 'retiro' ? '¿Qué día lo querés retirar?' : '¿Qué día lo querés recibir?';
   updateLink();
 }
@@ -283,14 +291,50 @@ function change(id, d) {
   if (!cart[id]) delete cart[id];
   save(); refreshCart();
 }
+// Pedidos de 9 a 16 h salen el mismo día desde las 18 h (hora de Córdoba). Domingo no hay entrega en el día.
+const CORTE = 16;
 function days() {
   const out = [], names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  for (let i = 1; i <= 7; i++) {
-    const d = new Date(); d.setDate(d.getDate() + i);
-    const txt = `${names[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`;
-    out.push(`<option value="${txt}">${i === 1 ? 'Mañana, ' : ''}${txt.charAt(0).toUpperCase() + txt.slice(1)}</option>`);
+  const ar = new Date(Date.now() - 3 * 3600e3);   // hora de Córdoba (UTC-3, sin horario de verano)
+  const hoy = ar.getUTCHours() < CORTE && ar.getUTCDay() !== 0;
+  for (let i = hoy ? 0 : 1; i <= 7; i++) {
+    const d = new Date(ar.getTime() + i * 864e5);
+    const txt = `${names[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
+    const pre = i === 0 ? 'Hoy desde las 18 h, ' : i === 1 ? 'Mañana, ' : '';
+    out.push(`<option value="${i === 0 ? 'HOY ' : ''}${txt}">${pre}${pre ? txt : txt.charAt(0).toUpperCase() + txt.slice(1)}</option>`);
   }
   $('#fDia').innerHTML = out.join('');
+}
+// Sugerencias al armar el pedido: si lleva X, ofrecer Y. Se muestran hasta 2 que tengan stock y no estén en el carrito.
+const SUG = [
+  [/bordeadora|desmalezadora/i, ['999575', '8978665', '6755556', '999792']],
+  [/taladro|atornillador/i, ['999742', '999831', '4205']],
+  [/amoladora/i, ['98328', '2112', '999792']],
+  [/motosierra|poda|hacha|machete/i, ['999792', '98305', '90548']],
+  [/pistola de silicona/i, ['999591', '999590']],
+  [/soldar|estaño/i, ['999792', '06326']],
+  [/pintura|rodillo|pincel/i, ['6082', '65228', '062040']],
+  [/compresor|remolque|baliza|neum/i, ['620520', '62515']],
+  [/moto|linga|cadena con candado/i, ['32443', '999707']],
+  [/candado|alarma/i, ['7755', '999583']],
+  [/canilla|llave de paso|caño/i, ['03369']],
+  [/smartwatch|auricular|parlante|reloj/i, ['5187', '26116']],
+  [/cargador/i, ['26116', '3665']],
+  [/cable/i, ['5187', '046165']],
+  [/set|maleta|maletín|caja herramienta|llave|tubo|puntas/i, ['999792', '999637']],
+  [/pinza|martillo|destornillador|alicate|tenaza|lima/i, ['040004', '999637']],
+];
+const SUG_E = ['5187', '26116'], SUG_H = ['999665', '36697', '99189'];
+function sugerencias() {
+  const it = items(), out = [], why = {};
+  const ok = id => byId[id] && byId[id].stock && !cart[id] && !out.includes(id);
+  const acc = new Set([...SUG.flatMap(x => x[1]), ...SUG_E, ...SUG_H]);   // los accesorios no disparan sugerencias
+  const hits = it.filter(({p}) => !acc.has(p.id)).map(({p}) => { for (const [re, ids] of SUG) { const mt = p.nombre.match(re); if (mt) return [mt[0].toLowerCase(), ids]; } }).filter(Boolean);
+  for (let k = 0; k < 4 && out.length < 2; k++)   // primero una por producto, después completa
+    for (const [w, ids] of hits) { const id = ids.filter(ok)[0]; if (id && out.length < 2) { out.push(id); why[id] = w; } }
+  if (it.length && out.length < 2) (it.some(({p}) => p.sec === 'e') ? SUG_E : SUG_H).filter(ok).slice(0, 2 - out.length).forEach(id => out.push(id));
+  $('#sug').innerHTML = out.length ? `<div class="sug"><b>¿Le sumás algo?</b>${out.map(id => { const p = byId[id];
+    return `<div class="sg">${p.foto ? `<img src="img/${esc(p.id)}.jpg" alt="" loading="lazy">` : '<span></span>'}<span>${esc(p.nombre)}${why[id] ? `<small>para tu ${esc(why[id])}</small>` : ''}</span><button type="button" data-inc="${esc(p.id)}">+ ${money(p.precio)}</button></div>`; }).join('')}</div>` : '';
 }
 const val = id => $('#' + id).value.trim();
 const radio = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || '';
@@ -346,7 +390,7 @@ document.addEventListener('click', e => {
     const p = byId[t.dataset.see];
     $('#it').textContent = p.nombre;
     const inc = (p.incluye || []).map(id => byId[id]).filter(Boolean);
-    $('#itemBody').innerHTML = (inc.length ? `<p style="margin-top:0;font-weight:600;color:var(--ink)">Este combo trae:</p><div class="inc">${inc.map(x => `<figure>${x.foto ? `<img src="img/${esc(x.id)}.jpg" alt="${esc(x.nombre)}" loading="lazy">` : ''}<figcaption>${esc(x.nombre)}</figcaption></figure>`).join('')}</div>` : pic(p, true)) + `<p>${esc(p.desc)}</p><p>📦 Pedilo con un día de anticipación.</p><div class="price" style="margin-bottom:12px">${money(p.precio)}</div><div data-ctrl="${esc(p.id)}">${ctrl(p)}</div>`;
+    $('#itemBody').innerHTML = (inc.length ? `<p style="margin-top:0;font-weight:600;color:var(--ink)">Este combo trae:</p><div class="inc">${inc.map(x => `<figure>${x.foto ? `<img src="img/${esc(x.id)}.jpg" alt="${esc(x.nombre)}" loading="lazy">` : ''}<figcaption>${esc(x.nombre)}</figcaption></figure>`).join('')}</div>` : pic(p, true)) + `<p>${esc(p.desc)}</p><p>⏰ Pedí antes de las 16 h y te llega hoy.</p><div class="price" style="margin-bottom:12px">${money(p.precio)}</div><div data-ctrl="${esc(p.id)}">${ctrl(p)}</div>`;
     $('#dlgItem').showModal();
   }
   else if (t.id === 'opencart') { document.getElementById('okmsg')?.remove(); refreshCart(); $('#dlgCart').showModal(); }
@@ -368,7 +412,7 @@ days();
 fetch('productos.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
   data = d; byId = Object.fromEntries(d.productos.map(p => [p.id, p]));
   cat = fromHash(); chips(); render(); refreshCart();
-  $('#upd').textContent = `Stock actualizado el ${d.actualizado}. Lo que no aparece está sin stock por ahora.`;
+  $('#upd').textContent = `Stock actualizado el ${d.actualizado}.`;
 }).catch(() => { $('#list').innerHTML = '<p class="empty">No se pudo cargar el catálogo. Probá recargar la página.</p>'; });
 }
 </script>
