@@ -151,10 +151,12 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
 .navidad .top,.navidad .hero,.navidad .how{position:relative;z-index:2}
 @media(max-width:699px){.adornos{display:none}}
 @media(prefers-reduced-motion:reduce){.luces i,.adornos span,.nieve b{animation:none}.nieve{display:none}}
+.anuevo{position:relative;z-index:2;margin:14px 16px 0;padding:10px 14px;border-radius:12px;background:var(--acc);color:#000;font:900 clamp(18px,4.6vw,26px)/1.2 Montserrat,Inter,sans-serif;text-align:center}
 </style>
 </head>
 <body>
 <header>
+  <div class="anuevo" id="anuevo" hidden>🎆 ¡Feliz Año Nuevo 2027! 🥂</div>
   <div class="wrap top"><img src="logo.jpg?v=3" alt="Logo Germán"><h1>GERMÁN<span>HERRAMIENTAS · CÓRDOBA</span></h1></div>
   <img class="hero" src="portada.jpg?v=4" alt="Herramientas, maquinaria y accesorios">
   <div class="wrap how">
@@ -217,6 +219,10 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
   </div>
 </dialog>
 
+<dialog id="dlgVac" aria-labelledby="vt"><div class="db" style="text-align:center;padding:28px 22px">
+  <div style="font-size:44px">🏖️</div><h2 id="vt" style="color:var(--acc);margin:8px 0">Cerrado por vacaciones</h2>
+  <p style="font-size:17px;margin:0 0 18px">Volvemos el <b>viernes 15/1</b>. Podés dejar tu pedido y te lo llevo desde ese día.</p>
+  <button class="add" type="button" data-close>Ver la tienda</button></div></dialog>
 <dialog id="dlgItem" aria-labelledby="it">
   <div class="dh"><h2 id="it"></h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="db detail" id="itemBody"></div>
@@ -320,6 +326,9 @@ function change(id, d) {
 }
 // Pedidos de 10 a 16 h salen el mismo día (hora de Córdoba). Domingo no hay entrega en el día.
 const CORTE = 16, NO_DIAS = ['24/12', '25/12', '31/12', '1/1'];   // días sin entregas (d/m)
+// Vacaciones: del 3/1 al 14/1/2027 cerrado (vuelve el viernes 15/1). Anuncio al entrar a la página.
+const VAC = {desde: Date.UTC(2027, 0, 3), vuelve: Date.UTC(2027, 0, 15), txt: 'viernes 15/1'};
+for (let t = VAC.desde; t < VAC.vuelve; t += 864e5) { const d = new Date(t); NO_DIAS.push(`${d.getUTCDate()}/${d.getUTCMonth() + 1}`); }
 const CORTE_DIA = {'2/1': 12};   // 2/1: Shangai abre 9 a 13:30   // corte distinto para un día puntual, ej. {'24/12': 13} (hora; 0 = sin entrega en el día)
 function days() {
   const out = [], names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -329,7 +338,7 @@ function days() {
   $('#hoyMsg').hidden = libre && !NO_DIAS.includes(dm);   // domingos no se promete entrega en el día
   $('#hoyMsg b').textContent = `Pedí antes de las ${corte} h y te llega hoy.`;
   const hoy = ar.getUTCHours() < corte && ar.getUTCDay() !== 0 && !NO_DIAS.includes(dm);
-  for (let i = hoy ? 0 : 1; i <= 7; i++) {
+  for (let i = hoy ? 0 : 1; i <= 40 && out.length < 7; i++) {
     const d = new Date(ar.getTime() + i * 864e5);
     const txt = `${names[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
     if (NO_DIAS.includes(`${d.getUTCDate()}/${d.getUTCMonth() + 1}`)) continue;
@@ -448,6 +457,8 @@ addEventListener('hashchange', () => go(fromHash()));
 $('#q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { q = norm(e.target.value.trim()); render(); }, 120); });
 
 days();
+{ const ar = Date.now() - 3 * 3600e3; if (ar >= VAC.desde && ar < VAC.vuelve) $('#dlgVac').showModal();
+  $('#anuevo').hidden = !(ar >= Date.UTC(2026, 11, 31) && ar < VAC.desde); }   // cartel de Año Nuevo: 31/12 al 2/1
 fetch('productos.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
   data = d; byId = Object.fromEntries(d.productos.map(p => [p.id, p]));
   cat = fromHash(); chips(); render(); refreshCart();
