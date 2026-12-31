@@ -319,14 +319,14 @@ function change(id, d) {
   save(); refreshCart();
 }
 // Pedidos de 10 a 16 h salen el mismo día (hora de Córdoba). Domingo no hay entrega en el día.
-const CORTE = 16, NO_DIAS = ['24/12', '25/12'];   // días sin entregas (d/m)
-const CORTE_DIA = {};   // corte distinto para un día puntual, ej. {'24/12': 13} (hora; 0 = sin entrega en el día)
+const CORTE = 16, NO_DIAS = ['24/12', '25/12', '31/12', '1/1'];   // días sin entregas (d/m)
+const CORTE_DIA = {'2/1': 12};   // 2/1: Shangai abre 9 a 13:30   // corte distinto para un día puntual, ej. {'24/12': 13} (hora; 0 = sin entrega en el día)
 function days() {
   const out = [], names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   const ar = new Date(Date.now() - 3 * 3600e3);   // hora de Córdoba (UTC-3, sin horario de verano)
   const dm = `${ar.getUTCDate()}/${ar.getUTCMonth() + 1}`, corte = dm in CORTE_DIA ? CORTE_DIA[dm] : CORTE;
   const libre = ar.getUTCDay() === 0 || NO_DIAS.includes(dm) || !corte;
-  $('#hoyMsg').hidden = libre;   // domingos y feriados no se promete entrega en el día
+  $('#hoyMsg').hidden = libre && !NO_DIAS.includes(dm);   // domingos no se promete entrega en el día
   $('#hoyMsg b').textContent = `Pedí antes de las ${corte} h y te llega hoy.`;
   const hoy = ar.getUTCHours() < corte && ar.getUTCDay() !== 0 && !NO_DIAS.includes(dm);
   for (let i = hoy ? 0 : 1; i <= 7; i++) {
@@ -337,6 +337,11 @@ function days() {
     out.push(`<option value="${i === 0 ? 'HOY ' : ''}${txt}">${pre}${pre ? txt : txt.charAt(0).toUpperCase() + txt.slice(1)}</option>`);
   }
   $('#fDia').innerHTML = out.join('');
+  // día cerrado (feriado): en vez del cartel de las 16 h, avisa cuándo volvemos
+  if (NO_DIAS.includes(dm) && out.length) {
+    const prox = $('#fDia').options[0].value.replace(/^HOY /, '');
+    $('#hoyMsg b').textContent = `Hoy no hay entregas. Volvemos el ${prox}.`;
+  }
 }
 // Sugerencias al armar el pedido: si lleva X, ofrecer Y. Se muestran hasta 2 que tengan stock y no estén en el carrito.
 const SUG = [
