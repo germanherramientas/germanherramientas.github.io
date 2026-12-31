@@ -132,25 +132,27 @@ textarea{height:80px;padding:10px 12px;resize:vertical}
 .sg img,.sg>span:first-child{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px}
 .sg small{display:block;color:var(--mute);font-size:12px}
 .sg button{background:var(--acc);color:#000;border:0;border-radius:999px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
-.anuevo{position:relative;z-index:2;margin:16px auto 4px;width:calc(100% - 32px);max-width:620px;padding:14px 12px 12px;border-radius:16px;text-align:center;overflow:hidden;
- background:radial-gradient(ellipse at 50% 0%,rgba(254,194,7,.22),transparent 70%),#0d0b05;border:1px solid rgba(254,194,7,.55);box-shadow:0 0 24px rgba(254,194,7,.15) inset}
-.anuevo .fe{display:block;font:700 clamp(12px,3.2vw,15px)/1 Montserrat,Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#f3e3a6;padding-left:.42em}
-.anuevo .an{display:block;margin-top:4px;font:900 clamp(40px,11vw,64px)/1 Montserrat,Inter,sans-serif;letter-spacing:.06em;
- background:linear-gradient(180deg,#fff3c4 0%,#fec207 45%,#b8860b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(254,194,7,.35))}
-.anuevo .ch{position:absolute;width:10px;height:10px;background:radial-gradient(circle,#fff 0 18%,transparent 20%),conic-gradient(from 45deg,transparent 0 10%,#fec207 12% 13%,transparent 15% 35%,#fec207 37% 38%,transparent 40% 60%,#fec207 62% 63%,transparent 65% 85%,#fec207 87% 88%,transparent 90%);animation:brilla 2.4s ease-in-out infinite}
-.anuevo .ch::before{content:"✦";position:absolute;inset:-6px;font-size:16px;line-height:22px;text-align:center;color:#fec207;background:none}
-.anuevo .ch{background:none}
-.anuevo .c1{left:12%;top:22%}.anuevo .c2{left:22%;bottom:18%;animation-delay:.6s;transform:scale(.7)}
-.anuevo .c3{right:14%;top:18%;animation-delay:1.2s}.anuevo .c4{right:24%;bottom:16%;animation-delay:1.8s;transform:scale(.7)}
+.portada{position:relative;max-width:1000px;margin:0 auto;container-type:inline-size}
+.anuevo{position:absolute;left:50%;top:84%;transform:translate(-50%,-50%);z-index:2;text-align:center;white-space:nowrap;pointer-events:none}
+.anuevo[hidden]{display:none}
+.anuevo .fe{display:block;font:700 max(10px,2.1cqw)/1 Montserrat,Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#f3e3a6;padding-left:.42em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.anuevo .an{display:block;margin-top:.5cqw;font:900 7.4cqw/1 Montserrat,Inter,sans-serif;letter-spacing:.06em;
+ background:linear-gradient(180deg,#fff3c4 0%,#fec207 45%,#b8860b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .3cqw 1.2cqw rgba(254,194,7,.35))}
+.anuevo .ch{position:absolute;font-size:2cqw;line-height:1;color:#fec207;animation:brilla 2.4s ease-in-out infinite}
+.anuevo .ch::before{content:"✦"}
+.anuevo .c1{left:-14%;top:10%}.anuevo .c2{left:-6%;bottom:2%;animation-delay:.6s;font-size:1.3cqw}
+.anuevo .c3{right:-14%;top:14%;animation-delay:1.2s}.anuevo .c4{right:-6%;bottom:4%;animation-delay:1.8s;font-size:1.3cqw}
 @keyframes brilla{0%,100%{opacity:.25}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.anuevo .ch{animation:none;opacity:.7}}
 </style>
 </head>
 <body>
 <header>
-  <div class="anuevo" id="anuevo" hidden><i class="ch c1"></i><i class="ch c2"></i><i class="ch c3"></i><i class="ch c4"></i><span class="fe">Feliz Año Nuevo</span><span class="an">2027</span></div>
   <div class="wrap top"><img src="logo.jpg?v=3" alt="Logo Germán"><h1>GERMÁN<span>HERRAMIENTAS · CÓRDOBA</span></h1></div>
-  <img class="hero" src="portada.jpg?v=4" alt="Herramientas, maquinaria y accesorios">
+  <div class="portada">
+    <img class="hero" src="portada.jpg?v=4" alt="Herramientas, maquinaria y accesorios">
+  <div class="anuevo" id="anuevo" hidden><i class="ch c1"></i><i class="ch c2"></i><i class="ch c3"></i><i class="ch c4"></i><span class="fe">Feliz Año Nuevo</span><span class="an">2027</span></div>
+  </div>
   <div class="wrap how">
     <h2>¿Cómo comprar?</h2>
     <ol class="steps">
