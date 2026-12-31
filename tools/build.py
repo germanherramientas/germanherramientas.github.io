@@ -14,7 +14,7 @@ CAT = {'Sets y maletines':'Sets y maletines','Herramientas eléctricas':'Eléctr
 OVR = {}
 def put(cat, codes):
     for c in codes.split(): OVR[c] = cat
-put('Electricidad','12553 99189 785278 999574 06326 999587 999586 999956 5102 EC-18')
+put('Electricidad','12553 99189 785278 999574 06326 999587 999586 999956 5102 EC-18 31505')
 put('Mechas, discos y brocas','99199 98328 875674 6088 999742 4205 999831 2112')
 put('Cosas chicas','99061 999932 999591 24171 999590 999798 999695 36524 999871 999619 486234')
 put('Plomería','78608 999725 03369 999666')
